@@ -1,0 +1,1551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Adeptio Adaptive HR — Structure Blueprint v2.2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============ THEME: Enterprise Slate ============ */
+:root{
+  --brand:#5C6493; --brand-deep:#404668; --brand-bg:#E8E9F1;
+  --ink:#222127; --ink-2:#4A4954; --muted:#8C887F; --muted-2:#B4B0A6;
+  --line:#E7E3DA; --line-2:#F0EDE6; --canvas:#F2F1EC; --surface:#FFFFFF;
+  /* persona accents — hard-firm pastel */
+  --staff:#C28A4A; --staff-d:#7E5722; --staff-bg:#F4E8D6; --staff-ln:#E9D6B8;
+  --mgr:#6E9A6E;  --mgr-d:#3F623F;  --mgr-bg:#DEEBDD;  --mgr-ln:#C6DCC4;
+  --hr:#6E8FC0;   --hr-d:#3C567F;   --hr-bg:#E0E8F5;   --hr-ln:#C8D6EE;
+  --ceo:#9279B8;  --ceo-d:#5A4282;  --ceo-bg:#EAE2F3;  --ceo-ln:#D9CCEC;
+  --sys:#5E91A0;  --sys-d:#345661;  --sys-bg:#DDEAEE;  --sys-ln:#C2DBE2;
+  --ok:#5E8C63; --warn:#C28A4A; --bad:#B5675C;
+  --r:16px; --r-sm:11px; --r-lg:22px;
+  --sh:0 1px 1px rgba(40,38,33,.03), 0 12px 34px -20px rgba(40,38,33,.20);
+  --sh-sm:0 1px 2px rgba(40,38,33,.04);
+  --maxw:1200px;
+  --font:"Manrope",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;
+  --display:"Manrope",-apple-system,"SF Pro Display","Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:84px}
+body{
+  margin:0; font-family:var(--font); color:var(--ink);
+  background:
+    radial-gradient(1200px 500px at 80% -120px, #EEF0FE 0%, rgba(238,240,254,0) 60%),
+    var(--canvas);
+  line-height:1.55; -webkit-font-smoothing:antialiased;
+  font-size:15px;
+}
+h1,h2,h3,h4{font-family:var(--display); color:var(--ink); margin:0; line-height:1.18; letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--brand); text-decoration:none}
+.num,.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px}
+
+/* ============ TOP NAV ============ */
+.topnav{
+  position:sticky; top:0; z-index:50; background:rgba(255,255,255,.82);
+  backdrop-filter:saturate(180%) blur(12px); border-bottom:1px solid var(--line);
+}
+.topnav .row{display:flex; align-items:center; gap:14px 18px; min-height:60px; flex-wrap:wrap; padding:8px 0}
+.brand{display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:800; letter-spacing:-.02em; white-space:nowrap}
+.brand .logo{width:30px; height:30px; border-radius:8px; background:linear-gradient(135deg,var(--brand),#7C3AED); color:#fff; display:grid; place-items:center; font-size:16px; box-shadow:var(--sh-sm)}
+.brand .v{font-size:11px; font-weight:600; color:var(--muted); background:var(--brand-bg); padding:2px 7px; border-radius:20px; font-family:var(--font)}
+.navlinks{display:flex; gap:4px; margin-left:auto; flex-wrap:wrap; justify-content:flex-end}
+.navlinks a{font-size:12.5px; font-weight:600; color:var(--muted); padding:7px 11px; border-radius:8px; white-space:nowrap}
+.navlinks a:hover{color:var(--ink); background:var(--line-2)}
+@media(max-width:880px){ .navlinks{display:none} }
+
+/* ============ HERO ============ */
+.hero{padding:56px 0 30px}
+.eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--brand-deep); background:var(--surface); border:1px solid var(--line); padding:6px 12px; border-radius:30px; box-shadow:var(--sh-sm)}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--brand)}
+.hero h1{font-size:clamp(30px,5vw,50px); font-weight:800; margin:18px 0 0; max-width:18ch}
+.hero .lede{font-size:clamp(16px,2.4vw,19px); color:var(--ink-2); max-width:62ch; margin:16px 0 0}
+.hero .sub{color:var(--muted); max-width:64ch; margin:10px 0 0; font-size:15px}
+.hero-meta{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px}
+.chip{display:inline-flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--line); border-radius:30px; padding:8px 14px; font-size:13px; font-weight:600; color:var(--ink-2); box-shadow:var(--sh-sm)}
+.chip b{font-family:var(--mono); color:var(--brand-deep)}
+
+/* ============ SECTION ============ */
+.section{padding:40px 0; border-top:1px solid var(--line-2)}
+.section-head{margin-bottom:26px; max-width:74ch}
+.section-head .kicker{font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--brand)}
+.section-head h2{font-size:clamp(23px,3.4vw,32px); font-weight:800; margin-top:8px}
+.section-head p{color:var(--muted); margin-top:10px; font-size:15.5px}
+.section-head .num-badge{font-family:var(--mono); color:var(--muted-2); font-weight:600; font-size:13px}
+
+/* ============ CARD PRIMITIVES ============ */
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--sh-sm)}
+.grid{display:grid; gap:16px}
+.cols-2{grid-template-columns:repeat(2,1fr)}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.cols-4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:980px){ .cols-3,.cols-4{grid-template-columns:repeat(2,1fr)} }
+@media(max-width:620px){ .cols-2,.cols-3,.cols-4{grid-template-columns:1fr} }
+
+/* persona pill */
+.pp{display:inline-flex; align-items:center; gap:7px; font-size:11.5px; font-weight:700; padding:4px 9px; border-radius:20px; letter-spacing:.01em; white-space:nowrap}
+.pp .d{width:8px;height:8px;border-radius:50%}
+.pp.staff{color:#92560a;background:var(--staff-bg);border:1px solid var(--staff-ln)} .pp.staff .d{background:var(--staff)}
+.pp.mgr{color:#046a4e;background:var(--mgr-bg);border:1px solid var(--mgr-ln)} .pp.mgr .d{background:var(--mgr)}
+.pp.hr{color:#1e4fb8;background:var(--hr-bg);border:1px solid var(--hr-ln)} .pp.hr .d{background:var(--hr)}
+.pp.ceo{color:#6429c4;background:var(--ceo-bg);border:1px solid var(--ceo-ln)} .pp.ceo .d{background:var(--ceo)}
+
+/* ============ PERSONA CARDS ============ */
+.persona-card{padding:22px 20px 20px; position:relative; overflow:hidden}
+.persona-card .top-accent{position:absolute; inset:0 0 auto 0; height:4px}
+.persona-card.staff .top-accent{background:var(--staff)} .persona-card.mgr .top-accent{background:var(--mgr)}
+.persona-card.hr .top-accent{background:var(--hr)} .persona-card.ceo .top-accent{background:var(--ceo)}
+.persona-card h3{font-size:18px; font-weight:700; margin-top:12px}
+.persona-card .role{font-size:13px; color:var(--muted); margin-top:3px; font-weight:500}
+.persona-card .meta-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
+.tagi{font-size:11px; font-weight:600; color:var(--ink-2); background:var(--line-2); border:1px solid var(--line); padding:3px 8px; border-radius:7px}
+.persona-card ul{margin:14px 0 0; padding:0; list-style:none}
+.persona-card li{font-size:13px; color:var(--ink-2); padding:5px 0 5px 20px; position:relative; border-top:1px dashed var(--line)}
+.persona-card li:first-child{border-top:none}
+.persona-card li::before{content:""; position:absolute; left:2px; top:11px; width:8px;height:8px; border-radius:2px}
+.persona-card.staff li::before{background:var(--staff)} .persona-card.mgr li::before{background:var(--mgr)}
+.persona-card.hr li::before{background:var(--hr)} .persona-card.ceo li::before{background:var(--ceo)}
+.persona-card .rights{margin-top:14px; font-size:12px; font-weight:600; padding:8px 11px; border-radius:9px; background:var(--canvas); border:1px solid var(--line)}
+.persona-card .rights b{font-weight:700}
+
+/* ============ MODULE TREE ============ */
+.mod{padding:18px; display:flex; flex-direction:column; gap:0; position:relative}
+.mod .mhead{display:flex; align-items:flex-start; gap:11px}
+.mod .mnum{font-family:var(--mono); font-weight:700; font-size:13px; color:#fff; background:var(--brand); min-width:30px; height:30px; border-radius:9px; display:grid; place-items:center; flex:none}
+.mod.light .mnum{background:var(--muted)}
+.mod .mtitle{font-family:var(--display); font-weight:700; font-size:16px; line-height:1.25}
+.mod .mtag{font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:3px 7px; border-radius:6px; margin-top:5px; display:inline-block}
+.mod .mtag.core{color:var(--brand-deep); background:var(--brand-bg)}
+.mod .mtag.light{color:#475569; background:var(--line-2); border:1px solid var(--line)}
+.mod .msub{font-size:12.5px; color:var(--muted); margin:8px 0 12px; line-height:1.45}
+.mod .feats{display:flex; flex-direction:column; gap:0; margin:0; padding:0; list-style:none}
+.mod .feats li{font-size:12.5px; color:var(--ink-2); padding:7px 0 7px 18px; position:relative; border-top:1px solid var(--line-2)}
+.mod .feats li::before{content:"›"; position:absolute; left:2px; top:6px; color:var(--brand); font-weight:700}
+.mod.light .feats li::before{color:var(--muted)}
+.mod .feats li b{font-weight:600; color:var(--ink)}
+.legend-inline{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px}
+
+/* ============ FLOW DIAGRAMS ============ */
+.flow-card{padding:20px}
+.flow-title{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:4px}
+.flow-title .ft{font-family:var(--display); font-weight:700; font-size:15.5px}
+.flow-title .fid{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--brand-deep); background:var(--brand-bg); padding:2px 8px; border-radius:6px}
+.flow-desc{font-size:12.5px; color:var(--muted); margin-bottom:14px}
+.flow{display:flex; align-items:stretch; flex-wrap:wrap; gap:0}
+.flow-step{flex:1 1 150px; min-width:140px; background:var(--canvas); border:1px solid var(--line); border-radius:11px; padding:11px 12px; position:relative; display:flex; flex-direction:column; gap:5px}
+.flow-step .fs-actor{font-size:10.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase}
+.flow-step .fs-act{font-size:12.5px; font-weight:600; color:var(--ink); line-height:1.35}
+.flow-step .fs-note{font-size:11px; color:var(--muted); line-height:1.35}
+.flow-step.s-staff{border-left:3px solid var(--staff)} .flow-step.s-staff .fs-actor{color:var(--staff)}
+.flow-step.s-mgr{border-left:3px solid var(--mgr)} .flow-step.s-mgr .fs-actor{color:var(--mgr)}
+.flow-step.s-hr{border-left:3px solid var(--hr)} .flow-step.s-hr .fs-actor{color:var(--hr)}
+.flow-step.s-ceo{border-left:3px solid var(--ceo); background:var(--ceo-bg)} .flow-step.s-ceo .fs-actor{color:var(--ceo)}
+.flow-step.s-sys{border-left:3px solid var(--muted-2)} .flow-step.s-sys .fs-actor{color:var(--muted)}
+.flow-arrow{flex:0 0 26px; display:flex; align-items:center; justify-content:center; color:var(--muted-2)}
+.flow-arrow svg{width:18px;height:18px}
+@media(max-width:760px){
+  .flow{flex-direction:column}
+  .flow-arrow{flex:0 0 24px; transform:rotate(90deg)}
+  .flow-step{min-width:0}
+}
+
+/* ============ SYNC HUB ============ */
+.hub{display:grid; grid-template-columns:1fr 1.1fr 1fr; gap:16px; align-items:center}
+@media(max-width:860px){ .hub{grid-template-columns:1fr} }
+.hub-core{background:linear-gradient(160deg,#1E293B,#0F172A); color:#fff; border-radius:var(--r-lg); padding:24px 22px; box-shadow:var(--sh); text-align:center}
+.hub-core .hc-k{font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#A5B4FC}
+.hub-core h3{color:#fff; font-size:19px; margin-top:8px}
+.hub-core p{color:#CBD5E1; font-size:12.5px; margin-top:8px}
+.hub-core .ledger{display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:14px}
+.hub-core .ledger span{font-family:var(--mono); font-size:10.5px; font-weight:600; color:#E2E8F0; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); padding:3px 8px; border-radius:6px}
+.lens{padding:14px 15px}
+.lens .lhead{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.lens h4{font-size:14px; font-weight:700}
+.lens .lrole{font-size:11.5px; color:var(--muted); margin-top:5px}
+.lens .lcap{font-size:11.5px; font-weight:600; margin-top:9px; padding:6px 9px; border-radius:8px}
+.lens.staff .lcap{background:var(--staff-bg); color:#92560a} .lens.mgr .lcap{background:var(--mgr-bg); color:#046a4e}
+.lens.hr .lcap{background:var(--hr-bg); color:#1e4fb8} .lens.ceo .lcap{background:var(--ceo-bg); color:#6429c4}
+.lens-col{display:flex; flex-direction:column; gap:12px}
+
+/* ============ MATRIX TABLE ============ */
+.tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--sh-sm); background:var(--surface)}
+table.matrix{border-collapse:collapse; width:100%; min-width:720px; font-size:12.5px}
+table.matrix th,table.matrix td{padding:11px 13px; text-align:left; border-bottom:1px solid var(--line-2); vertical-align:top}
+table.matrix thead th{position:sticky; top:0; background:var(--canvas); font-family:var(--display); font-weight:700; font-size:12px; color:var(--ink); border-bottom:2px solid var(--line); z-index:1}
+table.matrix tbody tr:last-child td{border-bottom:none}
+table.matrix td:first-child{font-weight:600; color:var(--ink); background:var(--surface)}
+table.matrix .cap{display:inline-flex; align-items:center; gap:6px; font-weight:600}
+.capdot{width:18px;height:18px;border-radius:6px; display:inline-grid; place-items:center; font-size:11px; font-weight:800; color:#fff; flex:none; font-family:var(--mono)}
+.cap-create{background:var(--staff)} .cap-approve{background:var(--mgr)} .cap-config{background:var(--hr)} .cap-agg{background:var(--ceo)} .cap-view{background:var(--muted-2)} .cap-none{background:var(--line); color:var(--muted-2)}
+.matrix small{color:var(--muted); font-weight:500; display:block; margin-top:2px}
+.legend{display:flex; flex-wrap:wrap; gap:14px; margin-top:14px}
+.legend .li{display:inline-flex; align-items:center; gap:8px; font-size:12px; color:var(--ink-2); font-weight:500}
+
+/* ============ FRAMES (web + mobile) ============ */
+.frame-block{padding:18px}
+.frame-block .fb-head{display:flex; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap}
+.frame-pair{display:grid; grid-template-columns:1fr 200px; gap:16px; align-items:start}
+@media(max-width:560px){ .frame-pair{grid-template-columns:1fr} }
+.browser{border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff; box-shadow:var(--sh-sm)}
+.browser .bbar{display:flex; align-items:center; gap:6px; padding:8px 10px; background:var(--canvas); border-bottom:1px solid var(--line)}
+.browser .bdot{width:9px;height:9px;border-radius:50%}
+.browser .burl{font-family:var(--mono); font-size:10px; color:var(--muted); background:#fff; border:1px solid var(--line); border-radius:20px; padding:3px 10px; margin-left:6px; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.viewport{display:grid; grid-template-columns:54px 1fr; min-height:190px}
+.viewport.vp-sidebar-wide{grid-template-columns:120px 1fr}
+.vp-side{background:var(--canvas); border-right:1px solid var(--line); padding:10px 8px; display:flex; flex-direction:column; gap:6px}
+.vp-side .wb{height:9px; border-radius:5px; background:var(--line)}
+.vp-side .wb.on{background:currentColor; opacity:.85}
+.vp-main{padding:11px; display:flex; flex-direction:column; gap:8px; min-width:0}
+.vp-row{display:flex; gap:8px}
+.wblock{background:var(--line-2); border:1px solid var(--line); border-radius:8px; flex:1; min-height:30px; display:flex; align-items:center; padding:0 9px; font-size:9.5px; font-weight:600; color:var(--muted); overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+.wblock.tint{border:none}
+.wblock.h{font-size:10.5px; color:var(--ink-2); background:#fff; border:1px solid var(--line)}
+.wblock.kpi{flex-direction:column; align-items:flex-start; justify-content:center; min-height:44px; gap:3px}
+.wblock.kpi .kv{font-family:var(--mono); font-size:13px; font-weight:700; color:var(--ink)}
+.wblock.tall{min-height:64px}
+.phone{width:100%; max-width:200px; margin:0 auto; border:8px solid #1E293B; border-radius:26px; background:#1E293B; box-shadow:var(--sh)}
+.phone .pscreen{background:#fff; border-radius:18px; overflow:hidden; position:relative}
+.phone .notch{height:18px; background:#1E293B; border-radius:0 0 12px 12px; width:78px; margin:0 auto; position:absolute; left:50%; transform:translateX(-50%); top:0; z-index:2}
+.phone .pinner{padding:22px 9px 8px; display:flex; flex-direction:column; gap:6px; min-height:280px}
+.phone .ptab{display:flex; border-top:1px solid var(--line); background:var(--canvas)}
+.phone .ptab .pt{flex:1; text-align:center; padding:7px 2px; font-size:7.5px; font-weight:700; color:var(--muted-2)}
+.phone .ptab .pt.on{color:inherit}
+.acc-staff{color:var(--staff)} .acc-mgr{color:var(--mgr)} .acc-hr{color:var(--hr)} .acc-ceo{color:var(--ceo)}
+.tint-staff{background:var(--staff-bg)} .tint-mgr{background:var(--mgr-bg)} .tint-hr{background:var(--hr-bg)} .tint-ceo{background:var(--ceo-bg)}
+.frame-note{font-size:11.5px; color:var(--muted); margin-top:10px; line-height:1.5}
+
+/* ============ LICENSE TIERS ============ */
+.ladder{display:flex; align-items:flex-end; gap:10px; margin-bottom:22px; flex-wrap:wrap}
+.rung{flex:1 1 150px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px; position:relative; box-shadow:var(--sh-sm)}
+.rung .seats{font-family:var(--mono); font-weight:700; font-size:22px; color:var(--brand-deep)}
+.rung .tname{font-family:var(--display); font-weight:700; font-size:14px; margin-top:2px}
+.rung .tnote{font-size:11.5px; color:var(--muted); margin-top:6px; line-height:1.4}
+.rung.r1{border-top:4px solid #94A3B8} .rung.r2{border-top:4px solid #38BDF8} .rung.r3{border-top:4px solid var(--brand)} .rung.r4{border-top:4px solid var(--ceo)}
+.rung .grow{position:absolute; right:12px; top:12px; font-size:10px; font-weight:700; color:var(--muted-2)}
+table.tiers{border-collapse:collapse; width:100%; min-width:760px; font-size:12.5px}
+table.tiers th,table.tiers td{padding:10px 12px; border-bottom:1px solid var(--line-2); text-align:left}
+table.tiers thead th{background:var(--canvas); font-family:var(--display); font-weight:700; border-bottom:2px solid var(--line); font-size:12px}
+table.tiers thead th.tier{text-align:center; width:120px}
+table.tiers tbody td.c{text-align:center}
+table.tiers .grouprow td{background:var(--brand-bg); font-weight:700; color:var(--brand-deep); font-size:11px; letter-spacing:.05em; text-transform:uppercase}
+.yes{color:var(--ok); font-weight:800} .no{color:var(--line); font-weight:800}
+.ltd{font-size:11px; color:var(--muted); font-style:italic}
+.seatband{font-family:var(--mono); font-weight:700; font-size:13px}
+
+/* ============ CALLOUT ============ */
+.callout{display:flex; gap:14px; padding:18px 20px; border-radius:var(--r); background:var(--surface); border:1px solid var(--line); box-shadow:var(--sh-sm)}
+.callout .ci{flex:none; width:38px;height:38px; border-radius:10px; background:var(--brand-bg); color:var(--brand-deep); display:grid; place-items:center; font-size:19px}
+.callout h4{font-size:14.5px; font-weight:700}
+.callout p{font-size:13px; color:var(--muted); margin-top:5px}
+.note{font-size:12.5px; color:var(--muted); margin-top:14px; padding-left:14px; border-left:3px solid var(--line)}
+
+/* steps roadmap */
+.steps{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+@media(max-width:760px){ .steps{grid-template-columns:repeat(2,1fr)} }
+@media(max-width:460px){ .steps{grid-template-columns:1fr} }
+.step{padding:16px; position:relative}
+.step .sn{font-family:var(--mono); font-weight:700; color:#fff; background:var(--brand); width:26px;height:26px;border-radius:8px; display:grid; place-items:center; font-size:12px}
+.step h4{font-size:14px; font-weight:700; margin-top:11px}
+.step p{font-size:12px; color:var(--muted); margin-top:6px}
+.step .sstat{font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; margin-top:10px; display:inline-block; padding:3px 8px; border-radius:6px}
+.sstat.now{color:var(--brand-deep); background:var(--brand-bg)} .sstat.next{color:var(--muted); background:var(--line-2)}
+
+/* footer */
+.foot{padding:40px 0 60px; border-top:1px solid var(--line-2); color:var(--muted); font-size:12.5px}
+.foot .fr{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:center}
+
+@media print{
+  .topnav{position:static} body{background:#fff} .section{break-inside:avoid}
+  .hub-core{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+}
+
+/* ============ ATELIER PASTEL REFINEMENTS ============ */
+body{letter-spacing:-.003em}
+h1,h2,h3,h4{font-weight:400; letter-spacing:-.016em}
+.hero h1{font-weight:300; letter-spacing:-.028em}
+.section-head h2{font-weight:400}
+.brand{font-weight:600}
+.eyebrow,.kicker{font-weight:500}
+.pp{font-weight:500}
+.persona-card h3,.mtitle,.flow-title .ft,.lens h4,.rung .tname,.step h4,.callout h4,.hub-core h3,.platform h4{font-weight:600}
+table.matrix thead th,table.tiers thead th{font-weight:500}
+.seats{font-weight:600}
+.brand .logo{background:var(--brand)}
+.eyebrow .dot,.section-head .kicker{color:var(--brand)}
+.hub-core{background:#26262B}
+.callout .ci{background:var(--brand-bg); color:var(--brand-deep)}
+.mod .mnum{background:var(--brand)}
+/* persona pill recolour to firm-pastel dark text */
+.pp.staff{color:var(--staff-d);background:var(--staff-bg);border:1px solid var(--staff-ln)} .pp.staff .d{background:var(--staff)}
+.pp.mgr{color:var(--mgr-d);background:var(--mgr-bg);border:1px solid var(--mgr-ln)} .pp.mgr .d{background:var(--mgr)}
+.pp.hr{color:var(--hr-d);background:var(--hr-bg);border:1px solid var(--hr-ln)} .pp.hr .d{background:var(--hr)}
+.pp.ceo{color:var(--ceo-d);background:var(--ceo-bg);border:1px solid var(--ceo-ln)} .pp.ceo .d{background:var(--ceo)}
+.pp.sys{color:var(--sys-d);background:var(--sys-bg);border:1px solid var(--sys-ln)} .pp.sys .d{background:var(--sys)}
+.lens.staff .lcap{background:var(--staff-bg);color:var(--staff-d)} .lens.mgr .lcap{background:var(--mgr-bg);color:var(--mgr-d)}
+.lens.hr .lcap{background:var(--hr-bg);color:var(--hr-d)} .lens.ceo .lcap{background:var(--ceo-bg);color:var(--ceo-d)}
+/* 5-up grid */
+.cols-5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:1040px){.cols-5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:680px){.cols-5{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:430px){.cols-5{grid-template-columns:1fr}}
+/* System Admin persona styling */
+.persona-card.sys .top-accent{background:var(--sys)}
+.persona-card.sys li::before{background:var(--sys)}
+.mod.sys .mnum{background:var(--sys)}
+.mod.sys .mtag.sys{color:var(--sys-d);background:var(--sys-bg);border:1px solid var(--sys-ln)}
+.lens.sys .lcap{background:var(--sys-bg);color:var(--sys-d)}
+.flow-step.s-sysadmin{border-left:3px solid var(--sys); background:var(--sys-bg)} .flow-step.s-sysadmin .fs-actor{color:var(--sys-d)}
+.acc-sys{color:var(--sys)} .tint-sys{background:var(--sys-bg)}
+.capdot.cap-admin{background:var(--sys)}
+/* platform foundation bar */
+.platform{margin-top:16px; background:var(--sys-bg); border:1px solid var(--sys-ln); border-radius:var(--r); padding:16px 20px; display:flex; gap:15px; align-items:center; flex-wrap:wrap}
+.platform .pl-ic{width:42px;height:42px;border-radius:12px;background:var(--sys);color:#fff;display:grid;place-items:center;font-size:21px;flex:none}
+.platform .pl-tx{min-width:200px;flex:1}
+.platform p{font-size:12.5px;color:var(--ink-2);margin-top:4px;line-height:1.5}
+.platform .pl-tags{display:flex;flex-wrap:wrap;gap:7px;margin-left:auto}
+.platform .pl-tags span{font-size:11px;font-weight:500;color:var(--sys-d);background:var(--surface);border:1px solid var(--sys-ln);padding:5px 11px;border-radius:20px}
+/* communication engine */
+.commgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.commgrid{grid-template-columns:1fr}}
+.aud{display:flex;flex-direction:column;gap:9px}
+.aud-row{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.aud-row .ico{width:32px;height:32px;border-radius:9px;background:var(--hr-bg);color:var(--hr-d);display:grid;place-items:center;font-size:16px;flex:none}
+.aud-row .at{font-size:13.5px;font-weight:600;color:var(--ink)} .aud-row .ad{font-size:11.5px;color:var(--muted);margin-top:1px}
+.aud-row .cnt{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--hr-d);background:var(--hr-bg);padding:4px 10px;border-radius:20px;white-space:nowrap}
+.chan{display:flex;flex-wrap:wrap;gap:11px}
+.chan .c{flex:1 1 130px;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:15px 13px;text-align:center}
+.chan .c .ci2{width:40px;height:40px;border-radius:11px;margin:0 auto 9px;display:grid;place-items:center;font-size:20px;background:var(--canvas);color:var(--ink-2)}
+.chan .c .cn{font-size:13px;font-weight:600;color:var(--ink)} .chan .c .cs{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4}
+.chan .c.on .ci2{background:var(--mgr-bg);color:var(--mgr-d)}
+.chan .c .cstat{font-size:10px;font-weight:500;margin-top:8px;display:inline-block;padding:3px 9px;border-radius:20px;background:var(--line-2);color:var(--muted)}
+.chan .c.on .cstat{background:var(--mgr-bg);color:var(--mgr-d)}
+.chan .c.soon .cstat{background:var(--canvas);color:var(--muted-2)}
+/* composer mock */
+.composer{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh-sm)}
+.composer .crow{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.composer .lbl{font-size:10.5px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;min-width:74px}
+.seg{font-size:12px;font-weight:500;padding:6px 12px;border-radius:20px;border:1px solid var(--line);color:var(--ink-2);background:var(--canvas)}
+.seg.sel{background:var(--hr-bg);border-color:var(--hr-ln);color:var(--hr-d)}
+.tmpl{font-size:12.5px;color:var(--ink-2);background:var(--canvas);border:1px dashed var(--muted-2);border-radius:11px;padding:13px 15px;line-height:1.55}
+.tmpl .tm-h{font-weight:600;color:var(--ink);margin-bottom:4px}
+/* CMS template library */
+.tmpls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tcard{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:14px;border-top:3px solid var(--sys)}
+.tcard .tt{font-size:13px;font-weight:600;color:var(--ink);margin-top:7px}
+.tcard .td{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.tcard .tk{font-family:var(--mono);font-size:10px;color:var(--sys-d);background:var(--sys-bg);padding:2px 7px;border-radius:5px;display:inline-block;margin-top:8px}
+.tcard .tic{width:30px;height:30px;border-radius:8px;background:var(--sys-bg);color:var(--sys-d);display:grid;place-items:center;font-size:15px}
+/* ============ DASHBOARDS ============ */
+.dcat{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.dcat .w{display:inline-flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:9px 13px;font-size:12px;font-weight:500;color:var(--ink-2)}
+.dcat .w i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--brand-deep);background:var(--brand-bg);width:19px;height:19px;border-radius:6px;display:grid;place-items:center;flex:none}
+.dashcard{padding:18px;border-top:3px solid var(--line)}
+.dashcard.staff{border-top-color:var(--staff)} .dashcard.mgr{border-top-color:var(--mgr)} .dashcard.hr{border-top-color:var(--hr)} .dashcard.ceo{border-top-color:var(--ceo)} .dashcard.sys{border-top-color:var(--sys)}
+.dashcard h3{font-size:15px}
+.dashcard .sublabel{font-size:11.5px;color:var(--muted);margin-top:4px}
+.dgrp{margin-top:14px}
+.dgrp .gl{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.dgrp ul{margin:7px 0 0;padding:0;list-style:none}
+.dgrp li{font-size:12.5px;color:var(--ink-2);padding:4px 0 4px 15px;position:relative;line-height:1.45}
+.dgrp li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:2px;background:var(--muted-2)}
+.dashcard.staff .dgrp li::before{background:var(--staff)} .dashcard.mgr .dgrp li::before{background:var(--mgr)} .dashcard.hr .dgrp li::before{background:var(--hr)} .dashcard.ceo .dgrp li::before{background:var(--ceo)} .dashcard.sys .dgrp li::before{background:var(--sys)}
+.qa{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.qa span{font-size:11px;font-weight:500;padding:5px 10px;border-radius:8px;background:var(--canvas);border:1px solid var(--line);color:var(--ink-2)}
+/* ============ REPORTING & DOCUMENTS ============ */
+.repgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:860px){.repgrid{grid-template-columns:1fr}}
+.repcat{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px}
+.repcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px}
+.repcard .rt{font-size:12.5px;font-weight:600;color:var(--ink)}
+.repcard .rl{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.45}
+.repcard .fmt{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}
+.repcard .fmt span{font-family:var(--mono);font-size:9.5px;font-weight:600;color:var(--brand-deep);background:var(--brand-bg);padding:2px 6px;border-radius:5px}
+.doccard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px;border-left:3px solid var(--hr)}
+.doccard .dt{font-size:12.5px;font-weight:600;color:var(--ink)}
+.doccard .dd{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4}
+.doccard .dm{font-size:10px;font-weight:600;margin-top:9px;display:inline-block;padding:3px 9px;border-radius:20px}
+.dm.auto{background:var(--mgr-bg);color:var(--mgr-d)} .dm.req{background:var(--staff-bg);color:var(--staff-d)}
+</style>
+</head>
+<body>
+<header class="topnav">
+  <div class="wrap row">
+    <div class="brand"><span class="logo">A</span> Adeptio <span class="v">Adaptive · v2.2</span></div>
+    <nav class="navlinks" aria-label="Sections">
+      <a href="#personas">Personas</a>
+      <a href="#dashboards">Dashboards</a>
+      <a href="#modules">Modules</a>
+      <a href="#flows">Flows</a>
+      <a href="#comms">Comms</a>
+      <a href="#sysadmin">Admin</a>
+      <a href="#reporting">Reports</a>
+      <a href="#sync">Sync</a>
+      <a href="#frames">Frames</a>
+      <a href="#license">Licensing</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span> Structure &amp; Approval-Flow Blueprint · v2.2 · for discussion</span>
+    <h1>Adaptive HR Platform for the Medium Enterprise</h1>
+    <p class="lede">A lean core that flexes. Seven core HR modules, three engagement extras and a System-Admin platform layer — configurable rather than bloated — serving five personas from one source of truth, across web and mobile.</p>
+    <p class="sub">This document defines <b>structure and approval flows only</b>. Nothing is built yet. Scope stays held to the attached brief and stretches only where it keeps us competitive. Duties are cleanly separated: <b>HR</b> runs people &amp; pay, the <b>CEO / Shareholder</b> reads strategic rollups, and a new <b>System Admin</b> owns the platform — content templates, communication channels, roles and audit. New in v2.2: every persona lands on an <b>action-first dashboard</b>, and every role gets <b>reporting plus automated document generation</b>.</p>
+    <div class="hero-meta">
+      <span class="chip">Personas <b>5</b></span>
+      <span class="chip">Core modules <b>7</b></span>
+      <span class="chip">Engagement extras <b>3</b></span>
+      <span class="chip">Channels <b>Email · SMS · Push</b></span>
+      <span class="chip">Seat tiers <b>50 · 100 · 250 · 600</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DESIGN PRINCIPLES ===================== -->
+<section class="section" id="principles" style="padding-top:18px">
+  <div class="wrap">
+    <div class="grid cols-4">
+      <div class="callout"><div class="ci">◇</div><div><h4>Shrink to flex</h4><p>Few modules, each deeply <b>configurable</b> — pay codes, leave types, approval steps, capture sources — so one product fits 50 or 600 staff without forking.</p></div></div>
+      <div class="callout"><div class="ci">⟳</div><div><h4>One record, four lenses</h4><p>Every punch, request and pay line is written <b>once</b>. Each business persona sees a scoped lens of the same ledger; the CEO sees an aggregate of it.</p></div></div>
+      <div class="callout"><div class="ci">⇄</div><div><h4>Separation of duties</h4><p><b>HR</b> owns people &amp; pay; <b>System Admin</b> owns the platform — content templates, channels, roles, audit. Neither can quietly become the other.</p></div></div>
+      <div class="callout"><div class="ci">◎</div><div><h4>Localizable by design</h4><p>Bilingual UI (English + local language e.g. ລາວ / ไทย) and pluggable statutory rules — income tax &amp; social security swap per country.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PERSONAS ===================== -->
+<section class="section" id="personas">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">01 · Personas</div>
+      <h2>Five personas, one platform</h2>
+      <p>Four people-personas use the ledger — three write, one reads — and a fifth administers the platform beneath them. Accent colors stay consistent throughout: Staff <b style="color:var(--staff-d)">ochre</b>, Manager <b style="color:var(--mgr-d)">sage</b>, HR <b style="color:var(--hr-d)">blue</b>, CEO/Shareholder <b style="color:var(--ceo-d)">plum</b>, System Admin <b style="color:var(--sys-d)">teal</b>.</p>
+    </div>
+    <div class="grid cols-5">
+
+      <div class="card persona-card staff">
+        <div class="top-accent"></div>
+        <span class="pp staff"><span class="d"></span> STAFF · ESS</span>
+        <h3>The Employee</h3>
+        <div class="role">Self-service — does the day-to-day</div>
+        <div class="meta-row"><span class="tagi">📱 Mobile-first</span><span class="tagi">💻 Web ESS</span></div>
+        <ul>
+          <li>Clock in / out — app, GPS, web, device</li>
+          <li>Request leave · OT · claims · corrections</li>
+          <li>View payslips &amp; tax / SSO breakdown</li>
+          <li>Update profile, upload documents</li>
+        </ul>
+        <div class="rights"><b>Edits:</b> own data + submits requests</div>
+      </div>
+
+      <div class="card persona-card mgr">
+        <div class="top-accent"></div>
+        <span class="pp mgr"><span class="d"></span> MANAGER · MSS</span>
+        <h3>The Team Lead</h3>
+        <div class="role">Oversees a team — first approver</div>
+        <div class="meta-row"><span class="tagi">💻 Web</span><span class="tagi">📱 Mobile</span></div>
+        <ul>
+          <li>Approve / return team requests (L1)</li>
+          <li>Team roster, schedules &amp; shifts</li>
+          <li>Team attendance &amp; leave calendar</li>
+          <li>Coaching on policy exceptions</li>
+        </ul>
+        <div class="rights"><b>Edits:</b> approves + schedules team</div>
+      </div>
+
+      <div class="card persona-card hr">
+        <div class="top-accent"></div>
+        <span class="pp hr"><span class="d"></span> HR · PEOPLE OPS</span>
+        <h3>The HR Operator</h3>
+        <div class="role">Runs people, pay &amp; communications</div>
+        <div class="meta-row"><span class="tagi">💻 Web (full)</span><span class="tagi">📱 Mobile light</span></div>
+        <ul>
+          <li>Master data &amp; org structure</li>
+          <li>Payroll runs · tax · social security</li>
+          <li>Compose &amp; send communications</li>
+          <li>Final approvals (L2) &amp; reports</li>
+        </ul>
+        <div class="rights"><b>Edits:</b> people, pay &amp; messages — not the platform</div>
+      </div>
+
+      <div class="card persona-card ceo">
+        <div class="top-accent"></div>
+        <span class="pp ceo"><span class="d"></span> CEO · SHAREHOLDER</span>
+        <h3>The Executive</h3>
+        <div class="role">Strategic &amp; financial oversight</div>
+        <div class="meta-row"><span class="tagi">💻 Web board</span><span class="tagi">📱 Mobile snapshot</span></div>
+        <ul>
+          <li>Headcount &amp; labor cost</li>
+          <li>Payroll burn vs budget · OT cost</li>
+          <li>Attrition, tenure &amp; division compare</li>
+          <li>Compliance / risk posture</li>
+        </ul>
+        <div class="rights" style="background:var(--ceo-bg); border-color:var(--ceo-ln); color:var(--ceo-d)"><b>Read-only</b> — drill-down &amp; export, no edits</div>
+      </div>
+
+      <div class="card persona-card sys">
+        <div class="top-accent"></div>
+        <span class="pp sys"><span class="d"></span> SYSTEM ADMIN · PLATFORM</span>
+        <h3>The Platform Owner</h3>
+        <div class="role">Owns content, channels &amp; security</div>
+        <div class="meta-row"><span class="tagi">💻 Web console</span><span class="tagi">📱 Mobile alerts</span></div>
+        <ul>
+          <li>Content templates — letters, emails, SMS</li>
+          <li>Communication channels &amp; gateways</li>
+          <li>Roles, permissions &amp; SSO</li>
+          <li>Audit log &amp; data residency</li>
+        </ul>
+        <div class="rights" style="background:var(--sys-bg); border-color:var(--sys-ln); color:var(--sys-d)"><b>Platform only</b> — never employee records or pay</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DASHBOARDS ===================== -->
+<section class="section" id="dashboards">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">02 · Persona dashboards</div>
+      <h2>The landing page — every persona's command center</h2>
+      <p>The first screen each persona sees is built to <b>surface what needs attention and let them act on it without hunting</b>. Three moves beat typical HR portals: every alert is one click from resolution, attendance shows today <i>and</i> trailing history inline, and KPIs read at three altitudes — self, team, org.</p>
+    </div>
+
+    <div style="font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:11px">Shared building blocks — composed differently per persona</div>
+    <div class="dcat">
+      <span class="w"><i>1</i> Alerts &amp; action-needed</span>
+      <span class="w"><i>2</i> Approvals — incoming + my submissions' status</span>
+      <span class="w"><i>3</i> Portal to-dos to finish</span>
+      <span class="w"><i>4</i> Follow-ups &amp; nudges</span>
+      <span class="w"><i>5</i> Role KPIs (self)</span>
+      <span class="w"><i>6</i> Team / staff KPIs</span>
+      <span class="w"><i>7</i> Attendance — today + history</span>
+      <span class="w"><i>8</i> Headline statistics</span>
+      <span class="w"><i>9</i> Quick actions</span>
+    </div>
+
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:16px">
+
+      <div class="card dashcard staff">
+        <h3><span class="pp staff"><span class="d"></span>Staff</span></h3>
+        <div class="sublabel">Lands on "My day"</div>
+        <div class="dgrp"><div class="gl">Alerts &amp; actions</div><ul><li>Payslip ready · policy to acknowledge · document expiring</li><li>Profile or training to complete</li></ul></div>
+        <div class="dgrp"><div class="gl">My requests &amp; to-dos</div><ul><li>LV / OT / EX status — pending → approved</li><li>Timesheet to confirm · forms to finish</li></ul></div>
+        <div class="dgrp"><div class="gl">KPIs &amp; attendance</div><ul><li>Attendance %, punctuality, leave balance, training</li><li>My clock today + this-month calendar</li></ul></div>
+        <div class="dgrp"><div class="gl">Quick actions</div><div class="qa"><span>Clock in / out</span><span>Request leave</span><span>Submit claim</span><span>View payslip</span><span>Request doc</span></div></div>
+      </div>
+
+      <div class="card dashcard mgr">
+        <h3><span class="pp mgr"><span class="d"></span>Manager</span></h3>
+        <div class="sublabel">Lands on "Team overview"</div>
+        <div class="dgrp"><div class="gl">Alerts &amp; actions</div><ul><li>Approvals waiting (LV / OT / EX) with SLA timers</li><li>Late / no-show today · probation &amp; contract due · review window open</li></ul></div>
+        <div class="dgrp"><div class="gl">Approvals &amp; follow-ups</div><ul><li>Incoming L1 queue · my submissions to HR (status)</li><li>Returned items · coaching due on the policy ladder</li></ul></div>
+        <div class="dgrp"><div class="gl">Team &amp; staff KPIs</div><ul><li>Attendance %, OT hours, leave liability, punctuality</li><li>Per-staff mini-leaderboard · drill to each report</li></ul></div>
+        <div class="dgrp"><div class="gl">Attendance</div><ul><li>Team board today + 7 / 30-day trend, per-staff history</li></ul></div>
+        <div class="dgrp"><div class="gl">Quick actions</div><div class="qa"><span>Approve all</span><span>Message team</span><span>Edit schedule</span><span>Team report</span></div></div>
+      </div>
+
+      <div class="card dashcard hr">
+        <h3><span class="pp hr"><span class="d"></span>HR</span></h3>
+        <div class="sublabel">Lands on "HR pulse"</div>
+        <div class="dgrp"><div class="gl">Alerts &amp; actions</div><ul><li>L2 approvals · payroll cut-off countdown</li><li>Contract / visa / doc expiry · compliance flags · failed sends</li></ul></div>
+        <div class="dgrp"><div class="gl">Tasks &amp; follow-ups</div><ul><li>Cross-module L2 queue · payroll run steps</li><li>Onboarding tasks · policy to publish</li></ul></div>
+        <div class="dgrp"><div class="gl">KPIs &amp; attendance</div><ul><li>Org present % today, attrition, time-to-approve, payroll accuracy, cost</li><li>By-division · org board today + history heatmap</li></ul></div>
+        <div class="dgrp"><div class="gl">Quick actions</div><div class="qa"><span>Run payroll</span><span>New hire</span><span>Announce</span><span>Generate doc</span><span>Open approvals</span></div></div>
+      </div>
+
+      <div class="card dashcard ceo">
+        <h3><span class="pp ceo"><span class="d"></span>CEO / Shareholder</span></h3>
+        <div class="sublabel">Lands on "Executive board" · read-only</div>
+        <div class="dgrp"><div class="gl">Signals to watch</div><ul><li>Cost variance vs budget · attrition spike</li><li>Compliance risk · headcount vs plan</li></ul></div>
+        <div class="dgrp"><div class="gl">KPIs (no individuals)</div><ul><li>Labor cost %, payroll burn, attrition, OT cost, productivity</li><li>Division comparison &amp; rollups</li></ul></div>
+        <div class="dgrp"><div class="gl">Attendance</div><ul><li>Org attendance trend — today + historical, no per-person</li></ul></div>
+        <div class="dgrp"><div class="gl">Quick actions</div><div class="qa"><span>Export board pack</span><span>Schedule report</span><span>Drill division</span></div></div>
+      </div>
+
+      <div class="card dashcard sys">
+        <h3><span class="pp sys"><span class="d"></span>System Admin</span></h3>
+        <div class="sublabel">Lands on "Platform health"</div>
+        <div class="dgrp"><div class="gl">Alerts &amp; actions</div><ul><li>Channel / gateway failures · integration errors</li><li>Templates pending review / publish · expiring keys &amp; certs</li></ul></div>
+        <div class="dgrp"><div class="gl">Tasks &amp; follow-ups</div><ul><li>Permission &amp; role requests to approve</li><li>Integration health checks</li></ul></div>
+        <div class="dgrp"><div class="gl">KPIs &amp; usage</div><ul><li>Delivery rate (email / SMS / push), uptime, SSO success</li><li>Logins &amp; active sessions today + history · audit volume</li></ul></div>
+        <div class="dgrp"><div class="gl">Quick actions</div><div class="qa"><span>Publish template</span><span>Add channel</span><span>Manage roles</span><span>View audit</span><span>Test gateway</span></div></div>
+      </div>
+
+    </div>
+
+    <div class="callout" style="margin-top:20px">
+      <div class="ci">◆</div>
+      <div><h4>Why this is more competitive</h4><p>Most HR portals bury alerts in sub-menus and show attendance for "today" only. Here the landing page is <b>action-first</b>: every count is clickable straight into its queue, attendance carries trailing history inline, and KPIs roll <b>self → team → org</b> so each persona sees exactly their altitude — nothing more, nothing missing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MODULES ===================== -->
+<section class="section" id="modules">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">03 · Feature architecture</div>
+      <h2>Module tree — 7 core, 3 extras, 2 platform</h2>
+      <p>Scope stays held to the brief. Depth lives in the sub-features and in what each module is <i>configurable</i> to do — that is where we out-flex single-purpose competitors without adding surface area. New in v2.1: a <b>Communication</b> core module and a <b>System Admin</b> platform group.</p>
+    </div>
+
+    <div class="legend-inline">
+      <span class="pp" style="background:var(--brand-bg); color:var(--brand-deep)"><span class="d" style="background:var(--brand)"></span> CORE — in every tier</span>
+      <span class="pp" style="background:var(--line-2); color:var(--ink-2); border:1px solid var(--line)"><span class="d" style="background:var(--muted)"></span> LIGHT — engagement extras, tier-gated</span>
+      <span class="pp sys"><span class="d"></span> PLATFORM — System Admin owns</span>
+    </div>
+
+    <div class="grid cols-3">
+
+      <div class="card mod">
+        <div class="mhead"><div class="mnum">1</div><div><div class="mtitle">People &amp; Org</div><span class="mtag core">Core</span></div></div>
+        <div class="msub">Master record &amp; the org backbone every other module reads from.</div>
+        <ul class="feats">
+          <li><b>Employee master</b> — profile, contract, employment type, position, grade</li>
+          <li><b>Org structure</b> — divisions, departments, reporting lines, cost centers</li>
+          <li><b>Lifecycle</b> — onboard → active → transfer / promote → offboard</li>
+          <li>Custom fields · linked documents</li>
+          <li>Headcount register → feeds CEO metrics</li>
+        </ul>
+      </div>
+
+      <div class="card mod">
+        <div class="mhead"><div class="mnum">2</div><div><div class="mtitle">Time &amp; Attendance</div><span class="mtag core">Core</span></div></div>
+        <div class="msub">Multi-source capture into one attendance ledger — scan · GPS · mobile.</div>
+        <ul class="feats">
+          <li><b>Capture</b> — mobile punch, GPS / geofence, web clock, device (face/finger/card), kiosk</li>
+          <li><b>Shifts &amp; roster</b> — schedule templates, rotations</li>
+          <li><b>Live board</b> — present / late / absent / on-leave</li>
+          <li><b>Exceptions</b> — late, early-out, missing punch, no-show, geofence</li>
+          <li>Corrections workflow · offline sync</li>
+        </ul>
+      </div>
+
+      <div class="card mod">
+        <div class="mhead"><div class="mnum">3</div><div><div class="mtitle">Leave &amp; Absence</div><span class="mtag core">Core</span></div></div>
+        <div class="msub">Configurable leave types and accrual, wired to calendar and payroll.</div>
+        <ul class="feats">
+          <li><b>Leave types &amp; accrual</b> — annual, sick, personal, statutory</li>
+          <li>Balances, carry-over &amp; entitlements</li>
+          <li><b>Request + N-step approval</b> (configurable)</li>
+          <li>Team calendar &amp; conflict heatmap</li>
+          <li>Holiday calendar (localizable) → absence feeds payroll</li>
+        </ul>
+      </div>
+
+      <div class="card mod">
+        <div class="mhead"><div class="mnum">4</div><div><div class="mtitle">Payroll + Payslips</div><span class="mtag core">Core</span></div></div>
+        <div class="msub">Configurable pay engine with statutory tax &amp; social security; self-serve slips.</div>
+        <ul class="feats">
+          <li><b>Pay codes</b> — earnings &amp; deductions, configurable</li>
+          <li><b>OT rules</b> · <b>income tax (PIT)</b> · <b>social security</b> — localizable</li>
+          <li><b>Pay run</b> — draft → review → approve → disburse</li>
+          <li>Online payslips — staff self-view on mobile</li>
+          <li>Bank file / disbursement export → cost feeds CEO</li>
+        </ul>
+      </div>
+
+      <div class="card mod">
+        <div class="mhead"><div class="mnum">5</div><div><div class="mtitle">Requests &amp; Approvals</div><span class="mtag core">Core</span></div></div>
+        <div class="msub">The cross-cutting hub — one inbox, traceable IDs, configurable chains.</div>
+        <ul class="feats">
+          <li><b>Unified inbox</b> per persona</li>
+          <li>Types — leave, OT, claim, correction, profile, document</li>
+          <li><b>Approval chains</b> — L1 manager → L2 HR / Finance</li>
+          <li>SLA, escalation &amp; delegation</li>
+          <li>Shared IDs <span class="num">LV/OT/EX/TC-####</span> trace across personas</li>
+        </ul>
+      </div>
+
+      <div class="card mod">
+        <div class="mhead"><div class="mnum">6</div><div><div class="mtitle">Reports &amp; Exec Insight</div><span class="mtag core">Core</span></div></div>
+        <div class="msub">Operational reporting for HR plus the read-only executive board for the CEO.</div>
+        <ul class="feats">
+          <li><b>Operational</b> — attendance, leave, payroll register, headcount</li>
+          <li>Scheduled &amp; export-ready (PDF / XLSX / CSV)</li>
+          <li><b>Exec Insight</b> — labor cost %, payroll burn, attrition, OT cost, risk</li>
+          <li>Division comparison &amp; drill-down</li>
+          <li>Role-aware scope per persona</li>
+        </ul>
+      </div>
+
+      <div class="card mod">
+        <div class="mhead"><div class="mnum">7</div><div><div class="mtitle">Communication</div><span class="mtag core">Core · HR</span></div></div>
+        <div class="msub">Reach anyone — everyone, a group, or one person — over multiple channels from one composer.</div>
+        <ul class="feats">
+          <li><b>Audiences</b> — broadcast (all), multicast (division · level · site · type), individual</li>
+          <li><b>Channels</b> — email, SMS, in-app / push <span style="color:var(--muted)">(+ webhook: LINE / WhatsApp)</span></li>
+          <li><b>Compose</b> — from System-Admin templates, merge fields, EN · local</li>
+          <li><b>Schedule</b> — send now, scheduled, or recurring</li>
+          <li><b>Track</b> — delivery, opens, read receipts, failures</li>
+        </ul>
+      </div>
+
+      <div class="card mod light">
+        <div class="mhead"><div class="mnum">8</div><div><div class="mtitle">Self-Service (ESS / MSS)</div><span class="mtag light">Light</span></div></div>
+        <div class="msub">Push routine work to staff &amp; managers — the table-stakes competitive layer.</div>
+        <ul class="feats">
+          <li><b>ESS</b> — profile, payslip, balances, requests, docs</li>
+          <li><b>MSS</b> — manager approvals &amp; team views</li>
+          <li>Announcements &amp; notifications</li>
+        </ul>
+      </div>
+
+      <div class="card mod light">
+        <div class="mhead"><div class="mnum">9</div><div><div class="mtitle">Documents Vault</div><span class="mtag light">Light</span></div></div>
+        <div class="msub">Secure, role-scoped document store with expiry alerts &amp; policy acknowledgement.</div>
+        <ul class="feats">
+          <li>Personal docs — ID, passport, contract + <b>expiry alerts</b></li>
+          <li>Company policies — versioned, acknowledgement tracking</li>
+          <li>Role-scoped access</li>
+        </ul>
+      </div>
+
+      <div class="card mod light">
+        <div class="mhead"><div class="mnum">10</div><div><div class="mtitle">Light Analytics &amp; Compliance</div><span class="mtag light">Light</span></div></div>
+        <div class="msub">Trend signals &amp; audit trail — feeds the CEO compliance posture.</div>
+        <ul class="feats">
+          <li>Attendance / policy compliance signals (late, no-show)</li>
+          <li>Simple dashboards &amp; alerts</li>
+          <li><b>Audit log</b> — who changed what, when</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="section-head" style="margin-top:32px; margin-bottom:16px">
+      <h2 style="font-size:20px">System Admin · platform &amp; content</h2>
+      <p>Lifted out of HR into its own persona. These are the global frames and switches the whole platform runs on — owned by System Admin, used by everyone.</p>
+    </div>
+    <div class="grid cols-2">
+      <div class="card mod sys">
+        <div class="mhead"><div class="mnum">11</div><div><div class="mtitle">Content &amp; Templates (CMS)</div><span class="mtag sys">Platform</span></div></div>
+        <div class="msub">Global content frames — author once, reuse everywhere, open as custom.</div>
+        <ul class="feats">
+          <li><b>Letters</b> — employment · offer · contract, with merge fields</li>
+          <li><b>Emails</b> — announcement + notifications (payslip, leave, doc expiry…)</li>
+          <li><b>SMS &amp; push</b> — short per-event templates</li>
+          <li><b>Custom frames</b> — define your own, bilingual EN · local</li>
+          <li>Versioned — draft → review → publish</li>
+        </ul>
+      </div>
+      <div class="card mod sys">
+        <div class="mhead"><div class="mnum">12</div><div><div class="mtitle">Platform &amp; Security</div><span class="mtag sys">Platform</span></div></div>
+        <div class="msub">The control plane — who may do what, on which channel, with a full trail.</div>
+        <ul class="feats">
+          <li><b>Roles &amp; permissions</b> — the persona separation itself</li>
+          <li><b>Channels &amp; gateways</b> — email / SMS providers, push</li>
+          <li><b>Integrations &amp; API</b> — SSO, bank file, capture devices</li>
+          <li><b>Audit log</b> — every change, who &amp; when</li>
+          <li><b>Tenant</b> — branding &amp; data residency</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="note">Re-homed in v2.1: the <b>CMS / content templates</b> now live with System Admin (employment letters, announcement &amp; notification emails, SMS) — no longer deferred. Still parked as Enterprise add-ons: the full biometric-vendor SSO showcase and the no-code workflow builder from v1.2.2.</p>
+  </div>
+</section>
+
+<!-- ===================== FLOWS ===================== -->
+<section class="section" id="flows">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">04 · Approval &amp; workflow flows</div>
+      <h2>How work moves through the four personas</h2>
+      <p>Every flow carries a <b>shared ID</b> so the same item is traceable in each persona's view. Operational personas act on it; the <b style="color:var(--ceo-d)">CEO / Shareholder</b> lens is the read-only terminus — it <i>sees the aggregate</i>, never approves. <b style="color:var(--sys-d)">System Admin</b> supplies the templates and channels the messages ride on. Steps wrap to a vertical stack on narrow screens.</p>
+    </div>
+
+    <div class="legend">
+      <span class="li"><span class="pp staff"><span class="d"></span>Staff</span></span>
+      <span class="li"><span class="pp mgr"><span class="d"></span>Manager · L1</span></span>
+      <span class="li"><span class="pp hr"><span class="d"></span>HR / Finance · L2</span></span>
+      <span class="li"><span class="pp ceo"><span class="d"></span>CEO aggregate (read-only)</span></span>
+      <span class="li"><span class="pp sys"><span class="d"></span>System Admin (platform)</span></span>
+      <span class="li"><span class="capdot cap-view" style="border-radius:6px">∑</span> System / record</span>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1fr; gap:14px; margin-top:18px">
+
+      <!-- A. Leave -->
+      <div class="card flow-card">
+        <div class="flow-title"><span class="ft">A · Leave request</span><span class="fid">LV-####</span></div>
+        <div class="flow-desc">Most common flow. Approval depth (1- or 2-step) is configurable per leave type.</div>
+        <div class="flow">
+          <div class="flow-step s-staff"><span class="fs-actor">Staff</span><span class="fs-act">Submit leave</span><span class="fs-note">Type, dates, balance check</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-mgr"><span class="fs-actor">Manager · L1</span><span class="fs-act">Approve / return</span><span class="fs-note">Sees team conflict heatmap</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-hr"><span class="fs-actor">HR</span><span class="fs-act">Record &amp; sync</span><span class="fs-note">Balance ↓, payroll impact</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-ceo"><span class="fs-actor">CEO</span><span class="fs-act">Absence cost</span><span class="fs-note">Rolls into labor metrics</span></div>
+        </div>
+      </div>
+
+      <!-- B. Overtime -->
+      <div class="card flow-card">
+        <div class="flow-title"><span class="ft">B · Overtime</span><span class="fid">OT-####</span></div>
+        <div class="flow-desc">Raised by staff or pre-approved by a manager; payroll applies the rate &amp; cap rules.</div>
+        <div class="flow">
+          <div class="flow-step s-staff"><span class="fs-actor">Staff / Mgr</span><span class="fs-act">Raise OT</span><span class="fs-note">Hours + reason</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-mgr"><span class="fs-actor">Manager · L1</span><span class="fs-act">Approve</span><span class="fs-note">Against schedule</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-hr"><span class="fs-actor">HR / Payroll</span><span class="fs-act">Rate &amp; cap check</span><span class="fs-note">Into next pay run</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-ceo"><span class="fs-actor">CEO</span><span class="fs-act">OT cost trend</span><span class="fs-note">Division comparison</span></div>
+        </div>
+      </div>
+
+      <!-- C. Claim -->
+      <div class="card flow-card">
+        <div class="flow-title"><span class="ft">C · Claim / Expense</span><span class="fid">EX-####</span></div>
+        <div class="flow-desc">Two-step by default — manager validates, HR / Finance settles via payroll or finance.</div>
+        <div class="flow">
+          <div class="flow-step s-staff"><span class="fs-actor">Staff</span><span class="fs-act">Submit claim</span><span class="fs-note">Amount + receipt</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-mgr"><span class="fs-actor">Manager · L1</span><span class="fs-act">Validate</span><span class="fs-note">Business purpose</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-hr"><span class="fs-actor">HR / Finance · L2</span><span class="fs-act">Settle</span><span class="fs-note">Reimburse via payroll</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-ceo"><span class="fs-actor">CEO</span><span class="fs-act">Expense view</span><span class="fs-note">Cost center rollup</span></div>
+        </div>
+      </div>
+
+      <!-- D. Attendance correction -->
+      <div class="card flow-card">
+        <div class="flow-title"><span class="ft">D · Attendance correction</span><span class="fid">TC-####</span></div>
+        <div class="flow-desc">Fixes a missing or wrong punch; the adjusted ledger keeps payroll &amp; reports honest.</div>
+        <div class="flow">
+          <div class="flow-step s-staff"><span class="fs-actor">Staff</span><span class="fs-act">Flag punch</span><span class="fs-note">Missing / late, with note</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-mgr"><span class="fs-actor">Manager · L1</span><span class="fs-act">Review</span><span class="fs-note">Confirm vs roster</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-hr"><span class="fs-actor">HR</span><span class="fs-act">Adjust ledger</span><span class="fs-note">Audit-logged</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-sys"><span class="fs-actor">System</span><span class="fs-act">Record corrected</span><span class="fs-note">Time + pay re-derive</span></div>
+        </div>
+      </div>
+
+      <!-- E. Payroll run -->
+      <div class="card flow-card">
+        <div class="flow-title"><span class="ft">E · Payroll run</span><span class="fid">PR-####</span></div>
+        <div class="flow-desc">HR-owned. The CEO sees burn vs budget once disbursed — no executive sign-off in this scope.</div>
+        <div class="flow">
+          <div class="flow-step s-hr"><span class="fs-actor">HR</span><span class="fs-act">Draft run</span><span class="fs-note">Pull time, OT, leave, claims</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-hr"><span class="fs-actor">HR</span><span class="fs-act">Validate</span><span class="fs-note">Pay codes, PIT, social sec.</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-hr"><span class="fs-actor">HR</span><span class="fs-act">Approve &amp; disburse</span><span class="fs-note">Bank file export</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-staff"><span class="fs-actor">Staff</span><span class="fs-act">Payslip published</span><span class="fs-note">Self-view on mobile</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-ceo"><span class="fs-actor">CEO</span><span class="fs-act">Burn vs budget</span><span class="fs-note">Labor cost %</span></div>
+        </div>
+      </div>
+
+      <!-- F. Onboarding -->
+      <div class="card flow-card">
+        <div class="flow-title"><span class="ft">F · Onboarding (new hire)</span><span class="fid">EMP-####</span></div>
+        <div class="flow-desc">Creates the master record everything else hangs off; headcount ticks up for the CEO.</div>
+        <div class="flow">
+          <div class="flow-step s-hr"><span class="fs-actor">HR</span><span class="fs-act">Create record</span><span class="fs-note">Contract, position, grade</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-mgr"><span class="fs-actor">Manager</span><span class="fs-act">Assign &amp; schedule</span><span class="fs-note">Team, shift, buddy</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-staff"><span class="fs-actor">Staff</span><span class="fs-act">Onboard tasks</span><span class="fs-note">Profile + docs upload</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-ceo"><span class="fs-actor">CEO</span><span class="fs-act">Headcount +1</span><span class="fs-note">Cost-to-hire view</span></div>
+        </div>
+      </div>
+
+      <!-- G. Policy escalation -->
+      <div class="card flow-card">
+        <div class="flow-title"><span class="ft">G · Policy / compliance escalation</span><span class="fid">PV-YYYY-#####</span></div>
+        <div class="flow-desc">Auto-flagged from the attendance ledger; the warning ladder is defined once, used everywhere.</div>
+        <div class="flow">
+          <div class="flow-step s-sys"><span class="fs-actor">System</span><span class="fs-act">Auto-flag</span><span class="fs-note">Late · no-show · geofence</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-mgr"><span class="fs-actor">Manager</span><span class="fs-act">Coach</span><span class="fs-note">Monitoring → Warned</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-hr"><span class="fs-actor">HR</span><span class="fs-act">Escalate</span><span class="fs-note">Formal warning, recorded</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-ceo"><span class="fs-actor">CEO</span><span class="fs-act">Risk posture</span><span class="fs-note">Org-wide compliance score</span></div>
+        </div>
+      </div>
+
+      <!-- H. Communication send -->
+      <div class="card flow-card">
+        <div class="flow-title"><span class="ft">H · Communication send</span><span class="fid">MSG-####</span></div>
+        <div class="flow-desc">HR composes from a System-Admin template, targets an audience, and fans out across channels — delivery tracked back.</div>
+        <div class="flow">
+          <div class="flow-step s-sysadmin"><span class="fs-actor">System Admin</span><span class="fs-act">Template + channel</span><span class="fs-note">Published, gateway live</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-hr"><span class="fs-actor">HR</span><span class="fs-act">Compose &amp; target</span><span class="fs-note">All · segment · 1:1</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-sys"><span class="fs-actor">System</span><span class="fs-act">Fan-out</span><span class="fs-note">Email · SMS · push</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-staff"><span class="fs-actor">Staff</span><span class="fs-act">Receive</span><span class="fs-note">In-app + inbox</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-hr"><span class="fs-actor">HR</span><span class="fs-act">Track</span><span class="fs-note">Delivery + opens</span></div>
+        </div>
+      </div>
+
+      <!-- I. Template lifecycle -->
+      <div class="card flow-card">
+        <div class="flow-title"><span class="ft">I · Template lifecycle</span><span class="fid">TPL-####</span></div>
+        <div class="flow-desc">System Admin owns the content frames. Once published, both HR communications and automated notifications draw from the same versioned source.</div>
+        <div class="flow">
+          <div class="flow-step s-sysadmin"><span class="fs-actor">System Admin</span><span class="fs-act">Draft template</span><span class="fs-note">Letter · email · SMS</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-sysadmin"><span class="fs-actor">System Admin</span><span class="fs-act">Review</span><span class="fs-note">Wording, merge fields</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-sysadmin"><span class="fs-actor">System Admin</span><span class="fs-act">Publish / version</span><span class="fs-note">Locked, dated</span></div>
+          <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="flow-step s-sys"><span class="fs-actor">System</span><span class="fs-act">Available</span><span class="fs-note">Comms + auto-notify</span></div>
+        </div>
+      </div>
+
+    </div>
+    <p class="note"><b>Configurable depth:</b> any flow can be set to single-step (L1 only) for the 50-seat tier, or 2-step (L1 → L2) and beyond as the org grows. Delegation and SLA-based auto-escalation are defined on the chain, not hard-coded into each request type.</p>
+  </div>
+</section>
+
+<!-- ===================== COMMUNICATION ===================== -->
+<section class="section" id="comms">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">05 · Communication engine · HR</div>
+      <h2>Reach the right people, the right way</h2>
+      <p>One composer for every message. HR picks <b>who</b> (everyone, a group, or one person), picks <b>how</b> (email, SMS, in-app), and the system fans it out and tracks it. The content frames and channels themselves are owned by <b style="color:var(--sys-d)">System Admin</b> — HR composes within them.</p>
+    </div>
+
+    <div class="commgrid">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:11px">Who — pick an audience</div>
+        <div class="aud">
+          <div class="aud-row"><div class="ico">◉</div><div><div class="at">Broadcast</div><div class="ad">Everyone, org-wide</div></div><span class="cnt">all staff</span></div>
+          <div class="aud-row"><div class="ico">▦</div><div><div class="at">Division / department</div><div class="ad">Production, Sales, Finance…</div></div><span class="cnt">by unit</span></div>
+          <div class="aud-row"><div class="ico">≡</div><div><div class="at">Level / grade</div><div class="ad">Managers, supervisors, staff</div></div><span class="cnt">by level</span></div>
+          <div class="aud-row"><div class="ico">⌂</div><div><div class="at">Site / location</div><div class="ad">Per branch or region</div></div><span class="cnt">by site</span></div>
+          <div class="aud-row"><div class="ico">◆</div><div><div class="at">Employment type</div><div class="ad">Full-time, contract, intern</div></div><span class="cnt">by type</span></div>
+          <div class="aud-row"><div class="ico">⌗</div><div><div class="at">Custom segment</div><div class="ad">Any filter / saved query</div></div><span class="cnt">rule-based</span></div>
+          <div class="aud-row"><div class="ico">●</div><div><div class="at">Individual</div><div class="ad">One named person</div></div><span class="cnt">1:1</span></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:11px">How — pick channels (one or many)</div>
+        <div class="chan">
+          <div class="c on"><div class="ci2">✉</div><div class="cn">Email</div><div class="cs">Letters, newsletters, formal notices</div><span class="cstat">Core</span></div>
+          <div class="c on"><div class="ci2">✆</div><div class="cn">SMS</div><div class="cs">Urgent, OTP, shift reminders</div><span class="cstat">Pro +</span></div>
+          <div class="c on"><div class="ci2">◈</div><div class="cn">In-app / Push</div><div class="cs">Alerts inside web &amp; mobile</div><span class="cstat">Core</span></div>
+          <div class="c soon"><div class="ci2">⇄</div><div class="cn">Webhook</div><div class="cs">LINE / WhatsApp / Teams</div><span class="cstat">Enterprise</span></div>
+        </div>
+        <p class="frame-note" style="margin-top:12px">Multi-channel send with fallback — e.g. push first, SMS if unread after N hours. Channel availability steps up with the license tier.</p>
+      </div>
+    </div>
+
+    <div style="font-size:12px;font-weight:600;color:var(--ink-2);margin:22px 0 11px">Composer — illustrative</div>
+    <div class="composer">
+      <div class="crow"><span class="lbl">To</span><span class="seg">Broadcast</span><span class="seg sel">Division ▸ Production</span><span class="seg">Level</span><span class="seg">Individual</span></div>
+      <div class="crow"><span class="lbl">Channel</span><span class="seg sel">Email</span><span class="seg sel">Push</span><span class="seg">SMS</span></div>
+      <div class="crow" style="align-items:flex-start"><span class="lbl" style="padding-top:4px">Template</span>
+        <div class="tmpl" style="flex:1"><div class="tm-h">Announcement — Town hall <span style="color:var(--muted);font-weight:400">(EN · ລາວ)</span></div>Dear <span style="font-family:var(--mono);color:var(--brand-deep)">{{first_name}}</span>, you're invited to the Q3 town hall on <span style="font-family:var(--mono);color:var(--brand-deep)">{{date}}</span> at <span style="font-family:var(--mono);color:var(--brand-deep)">{{site}}</span>… <span style="color:var(--muted)">— from System Admin template library</span></div>
+      </div>
+      <div class="crow"><span class="lbl">Schedule</span><span class="seg sel">Send now</span><span class="seg">Schedule</span><span class="seg">Recurring</span></div>
+      <div class="crow" style="margin:4px 0 0; border-top:1px solid var(--line-2); padding-top:13px">
+        <span style="font-family:var(--mono);font-size:12.5px;color:var(--ink-2)">≈ 86 recipients · Production · 2 channels</span>
+        <span style="margin-left:auto;font-size:12.5px;font-weight:600;color:#fff;background:var(--hr);padding:7px 16px;border-radius:9px">Send →</span>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:18px">
+      <div class="ci">⟳</div>
+      <div><h4>Manual and automatic stay in sync</h4><p>The same template library and channels power <b>automated notifications</b> too — payslip ready, leave approved, document expiring. So a system message and a hand-written announcement look on-brand and land on one audit trail.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SYSTEM ADMIN ===================== -->
+<section class="section" id="sysadmin">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">06 · System Admin &amp; content</div>
+      <h2>The platform layer, owned separately</h2>
+      <p>Split out from HR so that running people is never the same job as running the system. System Admin owns the <b>global content frames</b> (CMS), the channels they send on, the roles that gate everything, and the audit trail. Every frame is <b>open as custom</b> — clone and edit your own.</p>
+    </div>
+
+    <div style="font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:12px">Global content frames — the CMS template library</div>
+    <div class="tmpls">
+      <div class="tcard"><div class="tic">✎</div><div class="tt">Employment letter</div><div class="td">Offer, contract, confirmation, transfer</div><span class="tk">{{employee}} · {{position}}</span></div>
+      <div class="tcard"><div class="tic">✉</div><div class="tt">Announcement email</div><div class="td">Town halls, policy updates, events</div><span class="tk">broadcast</span></div>
+      <div class="tcard"><div class="tic">◈</div><div class="tt">Notification emails</div><div class="td">Payslip ready, leave approved, doc expiry</div><span class="tk">event-driven</span></div>
+      <div class="tcard"><div class="tic">✆</div><div class="tt">SMS templates</div><div class="td">OTP, urgent alerts, shift reminders</div><span class="tk">≤160 char</span></div>
+      <div class="tcard"><div class="tic">⌗</div><div class="tt">Custom frame</div><div class="td">Define your own, bilingual EN · local</div><span class="tk">open</span></div>
+    </div>
+
+    <div style="font-size:12px;font-weight:600;color:var(--ink-2);margin:24px 0 12px">…plus the rest of the control plane</div>
+    <div class="grid cols-4">
+      <div class="card" style="padding:16px;border-top:3px solid var(--sys)"><div style="font-size:14px;font-weight:600;color:var(--ink)">Channels &amp; gateways</div><div style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5">Email &amp; SMS providers, push keys, webhook endpoints, sender identities.</div></div>
+      <div class="card" style="padding:16px;border-top:3px solid var(--sys)"><div style="font-size:14px;font-weight:600;color:var(--ink)">Roles &amp; permissions</div><div style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5">Defines the five-persona separation itself; who can broadcast; delegation.</div></div>
+      <div class="card" style="padding:16px;border-top:3px solid var(--sys)"><div style="font-size:14px;font-weight:600;color:var(--ink)">Integrations &amp; SSO</div><div style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5">Single sign-on, API keys, bank-file export, attendance-device hooks.</div></div>
+      <div class="card" style="padding:16px;border-top:3px solid var(--sys)"><div style="font-size:14px;font-weight:600;color:var(--ink)">Audit &amp; residency</div><div style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5">Every change logged with who &amp; when; tenant branding; data location.</div></div>
+    </div>
+
+    <p class="note"><b>Open as custom, locked at the master.</b> Any frame can be cloned and tailored; HR composes <i>from</i> published templates but can't quietly rewrite the master. Publishing is versioned and audit-logged — so brand, legal wording and compliance hold across every letter, email and SMS the company sends.</p>
+  </div>
+</section>
+
+<!-- ===================== REPORTING ===================== -->
+<section class="section" id="reporting">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">07 · Reporting &amp; document automation</div>
+      <h2>Reports on tap, documents that write themselves</h2>
+      <p>Two outputs every role needs. <b>Reports</b> — scheduled or on-demand, export-ready, role-scoped. And <b>documents</b> generated automatically from the System-Admin templates — requested self-service by staff, issued in bulk by HR, every one serialized, e-signed and audit-logged.</p>
+    </div>
+
+    <div class="repgrid">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:11px">Report library — grouped by domain</div>
+        <div class="repcat">
+          <div class="repcard"><div class="rt">Attendance</div><div class="rl">Daily / period, late &amp; absence, OT, by site</div><div class="fmt"><span>PDF</span><span>XLSX</span><span>CSV</span></div></div>
+          <div class="repcard"><div class="rt">Leave</div><div class="rl">Balances, liability, calendar, accrual</div><div class="fmt"><span>PDF</span><span>XLSX</span></div></div>
+          <div class="repcard"><div class="rt">Payroll</div><div class="rl">Register, pay-code, tax &amp; social security</div><div class="fmt"><span>PDF</span><span>XLSX</span><span>bank</span></div></div>
+          <div class="repcard"><div class="rt">People &amp; headcount</div><div class="rl">Roster, movement, tenure, cost</div><div class="fmt"><span>PDF</span><span>XLSX</span></div></div>
+          <div class="repcard"><div class="rt">Compliance</div><div class="rl">Policy ack, audit, doc expiry, exceptions</div><div class="fmt"><span>PDF</span><span>CSV</span></div></div>
+          <div class="repcard"><div class="rt">Executive</div><div class="rl">Board pack — cost, attrition, burn vs budget</div><div class="fmt"><span>PDF</span><span>deck</span></div></div>
+        </div>
+        <p class="frame-note" style="margin-top:12px">Each report is role-scoped and schedulable (daily / weekly / monthly), delivered to inbox or any Communication channel. The CEO board pack auto-compiles each period.</p>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:11px">Auto-generated documents — from CMS templates</div>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
+          <div class="doccard"><div class="dt">Employment / offer letter</div><div class="dd">Issued on hire &amp; on request</div><span class="dm auto">auto on hire</span></div>
+          <div class="doccard"><div class="dt">Salary certificate</div><div class="dd">Income confirmation</div><span class="dm req">on request</span></div>
+          <div class="doccard"><div class="dt">Employment verification</div><div class="dd">For banks, visas, embassies</div><span class="dm req">on request</span></div>
+          <div class="doccard"><div class="dt">Experience / relieving</div><div class="dd">Issued on offboarding</div><span class="dm auto">auto on exit</span></div>
+          <div class="doccard"><div class="dt">Payslip / tax statement</div><div class="dd">Every pay run</div><span class="dm auto">auto</span></div>
+          <div class="doccard"><div class="dt">Leave / attendance record</div><div class="dd">Self-serve extract</div><span class="dm req">on request</span></div>
+        </div>
+        <p class="frame-note" style="margin-top:12px">Each document pulls merge fields from the people-ledger, gets a serial number + e-signature / stamp, and is delivered as PDF — then logged. Templates &amp; numbering are owned by System Admin.</p>
+      </div>
+    </div>
+
+    <div style="font-size:12px;font-weight:600;color:var(--ink-2);margin:24px 0 10px">Document request &amp; generation flow</div>
+    <div class="card flow-card">
+      <div class="flow-title"><span class="ft">J · Document request</span><span class="fid">DOC-####</span></div>
+      <div class="flow-desc">Self-service where policy allows; HR-issued where approval is needed — both draw from the same template, serial sequence and audit trail.</div>
+      <div class="flow">
+        <div class="flow-step s-staff"><span class="fs-actor">Staff</span><span class="fs-act">Request doc</span><span class="fs-note">e.g. salary certificate</span></div>
+        <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <div class="flow-step s-hr"><span class="fs-actor">HR</span><span class="fs-act">Approve / auto</span><span class="fs-note">Policy-based eligibility</span></div>
+        <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <div class="flow-step s-sysadmin"><span class="fs-actor">System Admin</span><span class="fs-act">Template + serial</span><span class="fs-note">Merge fields, e-sign</span></div>
+        <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <div class="flow-step s-sys"><span class="fs-actor">System</span><span class="fs-act">Generate &amp; deliver</span><span class="fs-note">PDF → download + notify</span></div>
+        <span class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <div class="flow-step s-hr"><span class="fs-actor">HR</span><span class="fs-act">Logged</span><span class="fs-note">Audit + copy on file</span></div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:18px">
+      <div class="ci">↻</div>
+      <div><h4>Who generates what</h4><p><b>Staff</b> request a defined self-serve set; <b>Manager</b> pulls team reports and requests team letters; <b>HR</b> issues &amp; bulk-generates any document and runs every report; <b>CEO</b> receives scheduled board packs (read-only export); <b>System Admin</b> owns the templates, serial numbering and e-signature engine behind it all.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SYNC ===================== -->
+<section class="section" id="sync">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">08 · Synchronization</div>
+      <h2>One source of truth, four lenses + a platform layer — re-checked</h2>
+      <p>The integrity backbone from v1.2.2, now spanning five personas. Data is written <b>once</b> to a shared ledger; Staff, Manager and HR act on scoped slices, and the CEO / Shareholder reads a <b>read-only aggregate</b> of the same rows. The fifth persona, <b style="color:var(--sys-d)">System Admin</b>, doesn't consume the ledger at all — it administers the platform <i>beneath</i> it: templates, channels, roles and audit.</p>
+    </div>
+
+    <!-- HUB -->
+    <div class="hub">
+      <div class="lens-col">
+        <div class="card lens staff">
+          <div class="lhead"><h4>Staff lens</h4><span class="pp staff"><span class="d"></span>writes</span></div>
+          <div class="lrole">Own slice — create punches &amp; submit requests.</div>
+          <div class="lcap">CREATE / EDIT OWN</div>
+        </div>
+        <div class="card lens mgr">
+          <div class="lhead"><h4>Manager lens</h4><span class="pp mgr"><span class="d"></span>acts</span></div>
+          <div class="lrole">Team slice — approve, schedule, coach.</div>
+          <div class="lcap">APPROVE · SCOPE = TEAM</div>
+        </div>
+      </div>
+
+      <div class="hub-core">
+        <div class="hc-k">Single source of truth</div>
+        <h3>People · Time · Leave · Pay<br>Events ledger</h3>
+        <p>One write. Shared IDs. Every view derives from here — add one event and all four lenses update automatically.</p>
+        <div class="ledger">
+          <span>LV-####</span><span>OT-####</span><span>EX-####</span><span>TC-####</span><span>PR-####</span><span>PV-YYYY-#####</span>
+        </div>
+      </div>
+
+      <div class="lens-col">
+        <div class="card lens hr">
+          <div class="lhead"><h4>HR lens</h4><span class="pp hr"><span class="d"></span>configures</span></div>
+          <div class="lrole">All slices — record, run pay, set rules.</div>
+          <div class="lcap">CONFIGURE · SCOPE = ALL</div>
+        </div>
+        <div class="card lens ceo">
+          <div class="lhead"><h4>CEO / Shareholder lens</h4><span class="pp ceo"><span class="d"></span>reads</span></div>
+          <div class="lrole">Aggregate rollup — strategic &amp; financial.</div>
+          <div class="lcap">AGGREGATE · READ-ONLY</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="platform">
+      <div class="pl-ic">⚒</div>
+      <div class="pl-tx">
+        <h4>Platform layer · System Admin</h4>
+        <p>Beneath all four lenses: content templates, communication channels, roles &amp; permissions, integrations and the audit trail. It serves the platform — it never reads the people-ledger.</p>
+      </div>
+      <div class="pl-tags"><span>Templates</span><span>Channels</span><span>Roles &amp; SSO</span><span>Audit</span><span>Residency</span></div>
+    </div>
+
+    <!-- MATRIX -->
+    <div class="section-head" style="margin-top:34px; margin-bottom:16px">
+      <h2 style="font-size:21px">Capability matrix — module × persona</h2>
+      <p>What each persona can do in each module. The CEO column is uniformly an aggregate read; the System Admin column is uniformly platform-only (⚒) — proof that neither the fourth nor the fifth persona can touch the people-ledger.</p>
+    </div>
+
+    <div class="tablewrap">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>Module</th>
+            <th><span class="pp staff"><span class="d"></span>Staff</span></th>
+            <th><span class="pp mgr"><span class="d"></span>Manager</span></th>
+            <th><span class="pp hr"><span class="d"></span>HR</span></th>
+            <th><span class="pp ceo"><span class="d"></span>CEO / Shareholder</span></th>
+            <th><span class="pp sys"><span class="d"></span>System Admin</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>People &amp; Org</td>
+            <td><span class="cap"><span class="capdot cap-create">✎</span>Own profile</span></td>
+            <td><span class="cap"><span class="capdot cap-view">◴</span>View team</span></td>
+            <td><span class="cap"><span class="capdot cap-config">⚙</span>Manage all</span></td>
+            <td><span class="cap"><span class="capdot cap-agg">∑</span>Headcount &amp; cost</span></td>
+            <td><span class="cap"><span class="capdot cap-admin">⚒</span>Roles &amp; fields</span></td>
+          </tr>
+          <tr>
+            <td>Time &amp; Attendance</td>
+            <td><span class="cap"><span class="capdot cap-create">✎</span>Punch / correct</span></td>
+            <td><span class="cap"><span class="capdot cap-approve">✓</span>L1 + view team</span></td>
+            <td><span class="cap"><span class="capdot cap-config">⚙</span>Adjust ledger</span></td>
+            <td><span class="cap"><span class="capdot cap-agg">∑</span>Utilization / OT</span></td>
+            <td><span class="cap"><span class="capdot cap-admin">⚒</span>Device hooks</span></td>
+          </tr>
+          <tr>
+            <td>Leave &amp; Absence</td>
+            <td><span class="cap"><span class="capdot cap-create">✎</span>Request</span></td>
+            <td><span class="cap"><span class="capdot cap-approve">✓</span>L1 + calendar</span></td>
+            <td><span class="cap"><span class="capdot cap-config">⚙</span>Accrual + L2</span></td>
+            <td><span class="cap"><span class="capdot cap-agg">∑</span>Absence cost</span></td>
+            <td><span class="cap"><span class="capdot cap-none">–</span>None</span></td>
+          </tr>
+          <tr>
+            <td>Payroll + Payslips</td>
+            <td><span class="cap"><span class="capdot cap-view">◴</span>Own payslip</span></td>
+            <td><span class="cap"><span class="capdot cap-none">–</span>None <small>(cost view optional)</small></span></td>
+            <td><span class="cap"><span class="capdot cap-config">⚙</span>Run + approve</span></td>
+            <td><span class="cap"><span class="capdot cap-agg">∑</span>Payroll burn</span></td>
+            <td><span class="cap"><span class="capdot cap-admin">⚒</span>Bank / SMTP</span></td>
+          </tr>
+          <tr>
+            <td>Requests &amp; Approvals</td>
+            <td><span class="cap"><span class="capdot cap-create">✎</span>Submit</span></td>
+            <td><span class="cap"><span class="capdot cap-approve">✓</span>L1</span></td>
+            <td><span class="cap"><span class="capdot cap-config">⚙</span>L2 + chains</span></td>
+            <td><span class="cap"><span class="capdot cap-agg">∑</span>Throughput / SLA</span></td>
+            <td><span class="cap"><span class="capdot cap-admin">⚒</span>Permissions</span></td>
+          </tr>
+          <tr>
+            <td>Reports &amp; Exec Insight</td>
+            <td><span class="cap"><span class="capdot cap-view">◴</span>Own</span></td>
+            <td><span class="cap"><span class="capdot cap-view">◴</span>Team</span></td>
+            <td><span class="cap"><span class="capdot cap-config">⚙</span>All reports</span></td>
+            <td><span class="cap"><span class="capdot cap-agg">∑</span>Board KPIs</span></td>
+            <td><span class="cap"><span class="capdot cap-none">–</span>None</span></td>
+          </tr>
+          <tr>
+            <td>Document generation</td>
+            <td><span class="cap"><span class="capdot cap-create">✎</span>Request</span></td>
+            <td><span class="cap"><span class="capdot cap-view">◴</span>Team + request</span></td>
+            <td><span class="cap"><span class="capdot cap-config">⚙</span>Issue &amp; bulk</span></td>
+            <td><span class="cap"><span class="capdot cap-agg">∑</span>Board packs</span></td>
+            <td><span class="cap"><span class="capdot cap-admin">⚒</span>Templates &amp; serials</span></td>
+          </tr>
+          <tr>
+            <td>Communication</td>
+            <td><span class="cap"><span class="capdot cap-view">◴</span>Receive</span></td>
+            <td><span class="cap"><span class="capdot cap-create">✎</span>Team multicast</span></td>
+            <td><span class="cap"><span class="capdot cap-config">⚙</span>Compose &amp; send</span></td>
+            <td><span class="cap"><span class="capdot cap-agg">∑</span>Reach / engagement</span></td>
+            <td><span class="cap"><span class="capdot cap-admin">⚒</span>Channels &amp; gateways</span></td>
+          </tr>
+          <tr>
+            <td>Self-Service (ESS / MSS)</td>
+            <td><span class="cap"><span class="capdot cap-create">✎</span>ESS</span></td>
+            <td><span class="cap"><span class="capdot cap-create">✎</span>MSS</span></td>
+            <td><span class="cap"><span class="capdot cap-config">⚙</span>Configure</span></td>
+            <td><span class="cap"><span class="capdot cap-none">–</span>None</span></td>
+            <td><span class="cap"><span class="capdot cap-admin">⚒</span>SSO / access</span></td>
+          </tr>
+          <tr>
+            <td>Documents Vault</td>
+            <td><span class="cap"><span class="capdot cap-create">✎</span>Own + policies</span></td>
+            <td><span class="cap"><span class="capdot cap-view">◴</span>Team docs</span></td>
+            <td><span class="cap"><span class="capdot cap-config">⚙</span>All + versions</span></td>
+            <td><span class="cap"><span class="capdot cap-agg">∑</span>Ack. %</span></td>
+            <td><span class="cap"><span class="capdot cap-admin">⚒</span>Retention</span></td>
+          </tr>
+          <tr>
+            <td>Light Analytics &amp; Compliance</td>
+            <td><span class="cap"><span class="capdot cap-view">◴</span>Own record</span></td>
+            <td><span class="cap"><span class="capdot cap-view">◴</span>Team trends</span></td>
+            <td><span class="cap"><span class="capdot cap-config">⚙</span>All trends</span></td>
+            <td><span class="cap"><span class="capdot cap-agg">∑</span>Risk posture</span></td>
+            <td><span class="cap"><span class="capdot cap-admin">⚒</span>Audit log</span></td>
+          </tr>
+          <tr>
+            <td>Content &amp; Templates (CMS)</td>
+            <td><span class="cap"><span class="capdot cap-none">–</span>None</span></td>
+            <td><span class="cap"><span class="capdot cap-none">–</span>None</span></td>
+            <td><span class="cap"><span class="capdot cap-view">◴</span>Compose from</span></td>
+            <td><span class="cap"><span class="capdot cap-none">–</span>None</span></td>
+            <td><span class="cap"><span class="capdot cap-admin">⚒</span>Author &amp; publish</span></td>
+          </tr>
+          <tr>
+            <td>Platform &amp; Security</td>
+            <td><span class="cap"><span class="capdot cap-none">–</span>None</span></td>
+            <td><span class="cap"><span class="capdot cap-none">–</span>None</span></td>
+            <td><span class="cap"><span class="capdot cap-none">–</span>None</span></td>
+            <td><span class="cap"><span class="capdot cap-none">–</span>None</span></td>
+            <td><span class="cap"><span class="capdot cap-admin">⚒</span>Owns</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="legend">
+      <span class="li"><span class="capdot cap-create">✎</span> Create / edit own</span>
+      <span class="li"><span class="capdot cap-approve">✓</span> Approve</span>
+      <span class="li"><span class="capdot cap-config">⚙</span> Configure / manage (full)</span>
+      <span class="li"><span class="capdot cap-view">◴</span> View (scoped)</span>
+      <span class="li"><span class="capdot cap-agg">∑</span> Aggregate (read-only rollup)</span>
+      <span class="li"><span class="capdot cap-admin">⚒</span> Administer (platform / templates)</span>
+      <span class="li"><span class="capdot cap-none">–</span> None</span>
+    </div>
+
+    <div class="callout" style="margin-top:18px">
+      <div class="ci">✓</div>
+      <div>
+        <h4>Sync integrity contract</h4>
+        <p>Every ledger row carries a stable shared ID plus <span class="num">staffId</span>, <span class="num">managerId</span> and <span class="num">costCenter</span>. The three operational lenses filter the same rows by scope; the CEO lens runs <b>aggregations</b> (sum, rate, trend) over them. No persona holds a private copy — so a single new event updates Staff, Manager, HR <i>and</i> CEO at once. <b>System Admin sits outside this ledger entirely</b>: it governs templates, channels and roles, so a content edit or permission change can never silently alter a pay or leave record. That boundary is what keeps the fifth persona powerful and safe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FRAMES ===================== -->
+<section class="section" id="frames">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">09 · Web + mobile responsive frames</div>
+      <h2>One layout system, two form factors</h2>
+      <p>Wireframe-level frames for all five personas — structure, not visual design. The same content reflows: desktop uses a nav rail + workspace; mobile collapses to a bottom tab bar with stacked cards. System Admin is web-led, with a light mobile for alerts. These are placeholders to anchor the build conversation.</p>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1fr; gap:16px">
+
+      <!-- STAFF -->
+      <div class="card frame-block">
+        <div class="fb-head"><span class="pp staff"><span class="d"></span>STAFF</span><strong>Employee Self-Service</strong><span class="tagi">mobile-first + web</span></div>
+        <div class="frame-pair">
+          <div class="browser">
+            <div class="bbar"><span class="bdot" style="background:#FF5F57"></span><span class="bdot" style="background:#FEBC2E"></span><span class="bdot" style="background:#28C840"></span><span class="burl">app.adeptio.hr / me</span></div>
+            <div class="viewport">
+              <div class="vp-side acc-staff"><div class="wb on"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div></div>
+              <div class="vp-main">
+                <div class="vp-row"><div class="wblock h" style="flex:2">Good morning, Souksavanh</div><div class="wblock tint tint-staff acc-staff" style="flex:0 0 70px; justify-content:center">08:30</div></div>
+                <div class="vp-row"><div class="wblock kpi"><span>Status</span><span class="kv">Clocked in</span></div><div class="wblock kpi"><span>Leave bal.</span><span class="kv">12 d</span></div><div class="wblock kpi"><span>Requests</span><span class="kv">2</span></div></div>
+                <div class="wblock h">My requests · LV / OT / claims</div>
+                <div class="vp-row"><div class="wblock">LV-0481 · Approved</div><div class="wblock">EX-0210 · Pending</div></div>
+                <div class="wblock tall">Latest payslip — view / download</div>
+              </div>
+            </div>
+          </div>
+          <div class="phone">
+            <div class="pscreen"><div class="notch"></div>
+              <div class="pinner">
+                <div class="wblock tint tint-staff acc-staff tall" style="justify-content:center">⊙ Clock in</div>
+                <div class="wblock kpi"><span>Today</span><span class="kv">08:30 in</span></div>
+                <div class="wblock">Requests · 2 open</div>
+                <div class="wblock">Payslip · ready</div>
+                <div class="wblock">Documents</div>
+              </div>
+              <div class="ptab acc-staff"><div class="pt on">Home</div><div class="pt">Time</div><div class="pt">Requests</div><div class="pt">Me</div></div>
+            </div>
+          </div>
+        </div>
+        <p class="frame-note"><b>Web:</b> icon rail + workspace. &nbsp;<b>Mobile:</b> one-tap clock-in hero + tab bar (Home · Time · Requests · Me).</p>
+      </div>
+
+      <!-- MANAGER -->
+      <div class="card frame-block">
+        <div class="fb-head"><span class="pp mgr"><span class="d"></span>MANAGER</span><strong>Team Console</strong><span class="tagi">web + mobile</span></div>
+        <div class="frame-pair">
+          <div class="browser">
+            <div class="bbar"><span class="bdot" style="background:#FF5F57"></span><span class="bdot" style="background:#FEBC2E"></span><span class="bdot" style="background:#28C840"></span><span class="burl">app.adeptio.hr / team</span></div>
+            <div class="viewport vp-sidebar-wide">
+              <div class="vp-side acc-mgr"><div class="wblock h" style="min-height:22px">Overview</div><div class="wblock tint tint-mgr" style="min-height:22px;color:#046a4e">Approvals 5</div><div class="wblock" style="min-height:22px">Team</div><div class="wblock" style="min-height:22px">Schedule</div><div class="wblock" style="min-height:22px">Reports</div></div>
+              <div class="vp-main">
+                <div class="wblock h">Team · Production Line A</div>
+                <div class="vp-row"><div class="wblock kpi"><span>Present</span><span class="kv">22 / 24</span></div><div class="wblock kpi"><span>Pending</span><span class="kv">5</span></div><div class="wblock kpi"><span>On leave</span><span class="kv">1</span></div></div>
+                <div class="wblock h">Approvals queue · L1</div>
+                <div class="vp-row"><div class="wblock" style="flex:3">LV-0481 · Souksavanh · 2 d</div><div class="wblock tint tint-mgr" style="flex:0 0 60px;justify-content:center;color:#046a4e">✓ ✗</div></div>
+                <div class="vp-row"><div class="wblock" style="flex:3">OT-0322 · Manysone · 3 h</div><div class="wblock tint tint-mgr" style="flex:0 0 60px;justify-content:center;color:#046a4e">✓ ✗</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="phone">
+            <div class="pscreen"><div class="notch"></div>
+              <div class="pinner">
+                <div class="wblock tint tint-mgr tall acc-mgr" style="justify-content:center">5 approvals waiting</div>
+                <div class="wblock">LV-0481 · approve</div>
+                <div class="wblock">OT-0322 · approve</div>
+                <div class="wblock kpi"><span>Team present</span><span class="kv">22 / 24</span></div>
+              </div>
+              <div class="ptab acc-mgr"><div class="pt">Home</div><div class="pt on">Approvals</div><div class="pt">Team</div><div class="pt">Alerts</div></div>
+            </div>
+          </div>
+        </div>
+        <p class="frame-note"><b>Web:</b> labelled nav rail + approvals queue with inline approve/return. &nbsp;<b>Mobile:</b> approvals-first tab bar.</p>
+      </div>
+
+      <!-- HR -->
+      <div class="card frame-block">
+        <div class="fb-head"><span class="pp hr"><span class="d"></span>HR · ADMIN</span><strong>Operations Console</strong><span class="tagi">web full · mobile light</span></div>
+        <div class="frame-pair">
+          <div class="browser">
+            <div class="bbar"><span class="bdot" style="background:#FF5F57"></span><span class="bdot" style="background:#FEBC2E"></span><span class="bdot" style="background:#28C840"></span><span class="burl">admin.adeptio.hr / pulse</span></div>
+            <div class="viewport vp-sidebar-wide">
+              <div class="vp-side acc-hr"><div class="wblock h" style="min-height:22px">Pulse</div><div class="wblock" style="min-height:22px">People</div><div class="wblock" style="min-height:22px">Time</div><div class="wblock" style="min-height:22px">Payroll</div><div class="wblock" style="min-height:22px">Reports</div><div class="wblock" style="min-height:22px">Settings</div></div>
+              <div class="vp-main">
+                <div class="wblock h">HR Pulse · today</div>
+                <div class="vp-row"><div class="wblock kpi"><span>Headcount</span><span class="kv">248</span></div><div class="wblock kpi"><span>Present</span><span class="kv">95.1%</span></div><div class="wblock kpi"><span>Approvals</span><span class="kv">23</span></div></div>
+                <div class="wblock tall tint tint-hr" style="color:#1e4fb8">Attendance board — present / late / absent</div>
+                <div class="vp-row"><div class="wblock">Payroll run · draft</div><div class="wblock">Compliance · 2 flags</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="phone">
+            <div class="pscreen"><div class="notch"></div>
+              <div class="pinner">
+                <div class="wblock tint tint-hr tall acc-hr" style="justify-content:center">Queue · 23 items</div>
+                <div class="wblock">Approvals · L2</div>
+                <div class="wblock">Contract expiry · 3</div>
+                <div class="wblock kpi"><span>Present today</span><span class="kv">95.1%</span></div>
+              </div>
+              <div class="ptab acc-hr"><div class="pt on">Queue</div><div class="pt">Alerts</div><div class="pt">Me</div></div>
+            </div>
+          </div>
+        </div>
+        <p class="frame-note"><b>Web:</b> grouped nav + HR Pulse workspace (the full console). &nbsp;<b>Mobile:</b> deliberately light — queue, alerts, profile only.</p>
+      </div>
+
+      <!-- CEO -->
+      <div class="card frame-block">
+        <div class="fb-head"><span class="pp ceo"><span class="d"></span>CEO · SHAREHOLDER</span><strong>Executive Board</strong><span class="tagi">web board · mobile snapshot · read-only</span></div>
+        <div class="frame-pair">
+          <div class="browser">
+            <div class="bbar"><span class="bdot" style="background:#FF5F57"></span><span class="bdot" style="background:#FEBC2E"></span><span class="bdot" style="background:#28C840"></span><span class="burl">board.adeptio.hr / overview</span></div>
+            <div class="viewport" style="grid-template-columns:1fr">
+              <div class="vp-main">
+                <div class="vp-row"><div class="wblock h" style="flex:2">Executive board · Q2 2026</div><div class="wblock tint tint-ceo" style="flex:0 0 90px;justify-content:center;color:#6429c4">Read-only</div></div>
+                <div class="vp-row"><div class="wblock kpi"><span>Labor cost %</span><span class="kv">18.4%</span></div><div class="wblock kpi"><span>Burn vs budget</span><span class="kv">96%</span></div><div class="wblock kpi"><span>Headcount</span><span class="kv">248</span></div><div class="wblock kpi"><span>Attrition</span><span class="kv">7.2%</span></div></div>
+                <div class="wblock tall tint tint-ceo" style="color:#6429c4">Payroll burn — 12-month trend</div>
+                <div class="vp-row"><div class="wblock tall">Division comparison</div><div class="wblock tall">Compliance / risk score</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="phone">
+            <div class="pscreen"><div class="notch"></div>
+              <div class="pinner">
+                <div class="wblock h">Snapshot · Q2</div>
+                <div class="wblock kpi tint tint-ceo" style="color:#6429c4"><span>Labor cost %</span><span class="kv">18.4%</span></div>
+                <div class="wblock kpi"><span>Payroll burn</span><span class="kv">96%</span></div>
+                <div class="wblock kpi"><span>Headcount</span><span class="kv">248</span></div>
+                <div class="wblock kpi"><span>Compliance</span><span class="kv">Low risk</span></div>
+              </div>
+              <div class="ptab acc-ceo"><div class="pt on">Board</div><div class="pt">Trends</div><div class="pt">Me</div></div>
+            </div>
+          </div>
+        </div>
+        <p class="frame-note"><b>Web:</b> KPI tiles → trend → division &amp; risk, all drill-down. &nbsp;<b>Mobile:</b> four-metric snapshot. No edit controls anywhere — the read-only guarantee made visible.</p>
+      </div>
+
+      <!-- SYSTEM ADMIN -->
+      <div class="card frame-block">
+        <div class="fb-head"><span class="pp sys"><span class="d"></span>SYSTEM ADMIN</span><strong>Platform Console</strong><span class="tagi">web-led · mobile alerts</span></div>
+        <div class="frame-pair">
+          <div class="browser">
+            <div class="bbar"><span class="bdot" style="background:#FF5F57"></span><span class="bdot" style="background:#FEBC2E"></span><span class="bdot" style="background:#28C840"></span><span class="burl">admin.adeptio.hr / templates</span></div>
+            <div class="viewport vp-sidebar-wide">
+              <div class="vp-side acc-sys"><div class="wblock h" style="min-height:22px">Templates</div><div class="wblock" style="min-height:22px">Channels</div><div class="wblock" style="min-height:22px">Roles</div><div class="wblock" style="min-height:22px">Integrations</div><div class="wblock" style="min-height:22px">Audit</div></div>
+              <div class="vp-main">
+                <div class="wblock h">Content templates · CMS</div>
+                <div class="vp-row"><div class="wblock">Employment letter</div><div class="wblock">Announcement</div><div class="wblock">Notification</div></div>
+                <div class="wblock tall tint tint-sys" style="color:var(--sys-d)">Template editor — merge fields {{employee}}</div>
+                <div class="vp-row"><div class="wblock">Channels · Email · SMS · Push</div><div class="wblock">Audit · 1,204 events</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="phone">
+            <div class="pscreen"><div class="notch"></div>
+              <div class="pinner">
+                <div class="wblock tint tint-sys tall acc-sys" style="justify-content:center">Platform healthy</div>
+                <div class="wblock">Templates · 14</div>
+                <div class="wblock">Channels · 3 live</div>
+                <div class="wblock kpi"><span>Audit today</span><span class="kv">38</span></div>
+              </div>
+              <div class="ptab acc-sys"><div class="pt on">Templates</div><div class="pt">Channels</div><div class="pt">Audit</div></div>
+            </div>
+          </div>
+        </div>
+        <p class="frame-note"><b>Web:</b> template library + editor, channels, roles, integrations, audit — the whole control plane. &nbsp;<b>Mobile:</b> health &amp; audit alerts only. Never shows employee records or pay.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LICENSE ===================== -->
+<section class="section" id="license">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">10 · Licensing</div>
+      <h2>Seat stepping — 50 · 100 · 250 · 600</h2>
+      <p>Four tiers sized to the medium-enterprise journey. The same core ships in every tier; depth, channels and the strategic personas unlock as the org grows. The <b style="color:var(--ceo-d)">CEO / Shareholder</b> board (Insight at <span class="num">250</span>, full at <span class="num">600</span>) and the separate <b style="color:var(--sys-d)">System Admin</b> persona (<span class="num">250</span>+) are the headline upgrade reasons — SMS and audience segmentation arrive there too.</p>
+    </div>
+
+    <div class="ladder">
+      <div class="rung r1"><span class="grow">START</span><div class="seats">≤ 50</div><div class="tname">Essential</div><div class="tnote">Run HR end-to-end: people, time (app · GPS · web), leave, payroll &amp; payslips, single-step approvals, core reports.</div></div>
+      <div class="rung r2"><span class="grow">+ DEPTH</span><div class="seats">≤ 100</div><div class="tname">Growth</div><div class="tnote">Adds device / scanner attendance, 2-step approvals, email broadcast &amp; multicast, documents vault, scheduled reports, full MSS.</div></div>
+      <div class="rung r3"><span class="grow">+ INSIGHT</span><div class="seats">≤ 250</div><div class="tname">Professional</div><div class="tnote">Adds analytics, SMS &amp; audience segmentation, multi-site, API — and unlocks the <b>CEO Insight</b> board plus a separate <b>System Admin</b> persona.</div></div>
+      <div class="rung r4"><span class="grow">+ SCALE</span><div class="seats">≤ 600</div><div class="tname">Enterprise</div><div class="tnote">Full CEO / Shareholder board (multi-entity, budget vs burn, attrition), SSO, data residency, custom roles &amp; delegation.</div></div>
+    </div>
+
+    <div class="tablewrap">
+      <table class="tiers">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th class="tier">Essential<br><span class="seatband">≤50</span></th>
+            <th class="tier">Growth<br><span class="seatband">≤100</span></th>
+            <th class="tier">Professional<br><span class="seatband">≤250</span></th>
+            <th class="tier">Enterprise<br><span class="seatband">≤600</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="grouprow"><td colspan="5">Personas</td></tr>
+          <tr><td>Staff · Manager · HR</td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr><td>CEO / Shareholder lens</td><td class="c"><span class="no">–</span></td><td class="c"><span class="no">–</span></td><td class="c"><span class="ltd">Insight</span></td><td class="c"><span class="yes">✓</span> <span class="ltd">full board</span></td></tr>
+          <tr><td>System Admin (separate persona)</td><td class="c"><span class="ltd">HR doubles</span></td><td class="c"><span class="ltd">HR doubles</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span> <span class="ltd">+ custom roles</span></td></tr>
+
+          <tr class="grouprow"><td colspan="5">Core modules</td></tr>
+          <tr><td>People &amp; Org · Leave · Requests · Reports</td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr><td>Time &amp; Attendance — app · GPS · web clock</td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr><td>Time — device / scanner (face · finger · card)</td><td class="c"><span class="no">–</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr><td>Payroll + online payslips — OT · tax · social security</td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td></tr>
+
+          <tr class="grouprow"><td colspan="5">Approvals &amp; workflow</td></tr>
+          <tr><td>Single-step approval (L1)</td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr><td>Multi-step approval (L1 → L2)</td><td class="c"><span class="no">–</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr><td>SLA escalation &amp; delegation · configurable chains</td><td class="c"><span class="no">–</span></td><td class="c"><span class="no">–</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td></tr>
+
+          <tr class="grouprow"><td colspan="5">Competitive extras</td></tr>
+          <tr><td>Self-service — ESS</td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr><td>Manager self-service — MSS</td><td class="c"><span class="ltd">basic</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr><td>Documents vault + expiry alerts</td><td class="c"><span class="no">–</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr><td>Light analytics &amp; compliance · audit log</td><td class="c"><span class="no">–</span></td><td class="c"><span class="no">–</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td></tr>
+
+          <tr class="grouprow"><td colspan="5">Communication &amp; content</td></tr>
+          <tr><td>In-app announcements + transactional email</td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr><td>Email broadcast &amp; multicast (groups)</td><td class="c"><span class="no">–</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr><td>SMS channel</td><td class="c"><span class="no">–</span></td><td class="c"><span class="no">–</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr><td>Audience segmentation — division · level · custom</td><td class="c"><span class="no">–</span></td><td class="c"><span class="no">–</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr><td>Webhook channels — LINE / WhatsApp / advanced push</td><td class="c"><span class="no">–</span></td><td class="c"><span class="no">–</span></td><td class="c"><span class="no">–</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr><td>CMS — custom template authoring</td><td class="c"><span class="ltd">standard</span></td><td class="c"><span class="ltd">standard</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr class="grouprow"><td colspan="5">Reporting &amp; documents</td></tr>
+          <tr><td>Standard reports — attendance · leave · payroll · headcount</td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr><td>Scheduled &amp; emailed reports</td><td class="c"><span class="no">–</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr><td>Self-service document requests</td><td class="c"><span class="no">–</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr><td>Bulk document generation</td><td class="c"><span class="no">–</span></td><td class="c"><span class="no">–</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr><td>E-signature · serial numbering · watermark</td><td class="c"><span class="no">–</span></td><td class="c"><span class="no">–</span></td><td class="c"><span class="no">–</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr><td>Executive board pack (auto-compiled)</td><td class="c"><span class="no">–</span></td><td class="c"><span class="no">–</span></td><td class="c"><span class="ltd">Insight</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr class="grouprow"><td colspan="5">Platform &amp; scale</td></tr>
+          <tr><td>Multi-site / multi-shift</td><td class="c"><span class="no">–</span></td><td class="c"><span class="ltd">2 sites</span></td><td class="c"><span class="yes">✓</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr><td>API &amp; export · scheduled reports</td><td class="c"><span class="ltd">export</span></td><td class="c"><span class="ltd">+ scheduled</span></td><td class="c"><span class="yes">✓</span> API</td><td class="c"><span class="yes">✓</span> API</td></tr>
+          <tr><td>Multi-entity / multi-currency · SSO · data residency</td><td class="c"><span class="no">–</span></td><td class="c"><span class="no">–</span></td><td class="c"><span class="no">–</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr><td>Custom roles &amp; delegation · sandbox</td><td class="c"><span class="no">–</span></td><td class="c"><span class="no">–</span></td><td class="c"><span class="ltd">roles</span></td><td class="c"><span class="yes">✓</span></td></tr>
+          <tr><td>Support</td><td class="c"><span class="ltd">email</span></td><td class="c"><span class="ltd">email</span></td><td class="c"><span class="ltd">priority</span></td><td class="c"><span class="ltd">priority + CSM</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note"><b>Adaptive seat bands.</b> Tiers are ceilings, not hard walls — a company at 92 staff on Growth keeps running if it touches 100, with a gentle prompt to step up. Bands flex so a hiring spike never blocks payroll. <i>Pricing is out of scope for this structure pass.</i></p>
+  </div>
+</section>
+
+<!-- ===================== ROADMAP ===================== -->
+<section class="section" id="roadmap">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">11 · From here</div>
+      <h2>What happens after this blueprint is agreed</h2>
+      <p>This pass is <b>structure only</b>. With the module tree, flows, sync model, frames and tiers agreed, the build sequences cleanly.</p>
+    </div>
+    <div class="steps">
+      <div class="card step"><div class="sn">1</div><h4>Agree structure</h4><p>Sign off this blueprint — personas, modules, flows, sync, tiers.</p><span class="sstat now">You are here</span></div>
+      <div class="card step"><div class="sn">2</div><h4>Frame &amp; wireframe</h4><p>Turn the frame placeholders into clickable wireframes per persona, web + mobile.</p><span class="sstat next">Next</span></div>
+      <div class="card step"><div class="sn">3</div><h4>Interactive prototype</h4><p>Build the HTML prototype with the shared ledger wired across all four personas.</p><span class="sstat next">Then</span></div>
+      <div class="card step"><div class="sn">4</div><h4>Pilot tier</h4><p>Ship Essential (≤50) to a pilot site; layer Growth → Professional → Enterprise.</p><span class="sstat next">Later</span></div>
+    </div>
+    <div class="callout" style="margin-top:20px">
+      <div class="ci">↗</div>
+      <div><h4>Continuity with v1.2.2</h4><p>The shared-ID ledger, persona accent system and bilingual / localizable conventions are inherited from the existing Adeptio prototype — an evolution, not a rebuild. v2.1 adds the fifth persona (System Admin) and folds the CMS back in as the content layer. Only the biometric-SSO showcase and the no-code workflow builder remain Enterprise add-ons.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap fr">
+    <div><strong style="color:var(--ink)">Adeptio Adaptive HR</strong> — Structure Blueprint v2.2 · Medium Enterprise edition · 5 personas</div>
+    <div>Structure &amp; flow design only — not built. Scope per attached brief. © 2026 Adeptio.</div>
+  </div>
+</footer>
+</body>
+</html>
